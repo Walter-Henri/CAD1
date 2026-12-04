@@ -206,6 +206,15 @@ export function createHelp(deps) {
       ],
       steps: 'Mande o pedido pelo canal indicado e guarde o número do protocolo.'
     },
+    protocolo: {
+      title: 'Protocolo',
+      lead: 'O número que o órgão dá quando a associação abre o pedido.',
+      items: [
+        ['Número', 'Copie do SMS, do app Conecta Recife ou anote na ligação.'],
+        ['Data', 'Dia em que o pedido foi aberto. O Mutirão conta quantos dias ficou sem resposta.']
+      ],
+      steps: 'Salve o protocolo. Ele entra na linha do tempo e no texto do pedido.'
+    },
     entrar: {
       title: 'Por que pedir conta',
       lead: 'Olhar o mapa é livre. Marcar, apoiar, votar e enviar foto pedem um nome.',

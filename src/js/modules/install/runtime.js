@@ -15,13 +15,14 @@ try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
 const S={
   user:saved.user||null, mine:saved.mine||[], supported:new Set(saved.supported||[]),
   notes:saved.notes||{}, photos:saved.photos||{}, votes:saved.votes||{}, morro:saved.morro!==false,
+  prot:saved.prot||{}, /* protocolo aberto no órgão, por ponto: {n, t} */
   filt:{cats:new Set(Object.keys(CATS)),st:new Set(Object.keys(STATUS))},
   view:'mapa', sel:null, area:'all', rankMode:'apoios', pending:null, draft:null, lastAdded:null, create:false
 };
 S.votePre=null; /* problema que já vem marcado na votação (vindo do ranking) */
 /* Salva no navegador. Retorna 'ok', 'semFotos' (salvou, mas faltou espaço para as fotos) ou false (nada foi salvo). */
 function save(){
-  const base={user:S.user,supported:[...S.supported],notes:S.notes,votes:S.votes,morro:S.morro};
+  const base={user:S.user,supported:[...S.supported],notes:S.notes,votes:S.votes,morro:S.morro,prot:S.prot};
   const put=o=>{try{localStorage.setItem(KEY,JSON.stringify(o));return true}catch(e){return false}};
   if(put({...base,mine:S.mine,photos:S.photos}))return 'ok';
   if(put({...base,mine:S.mine.map(p=>Object.assign({},p,{photos:[]}))}))return 'semFotos';
@@ -44,6 +45,41 @@ const CANAL={
   esgoto:'Compesa: 0800 081 0195 ou app Compesa',
   obra:'Prefeitura do Recife: app ou site Conecta Recife'
 };
+function protBox(p){
+  const pr=S.prot[p.id];
+  if(!pr)return `<button class="btn sec full" id="dProt">${icon('check','sm')}Registrar protocolo</button>
+      <p class="sub2">Quando a associação abrir o pedido, guarde aqui o número do protocolo.</p>`;
+  const dd=Math.max(0,Math.floor((NOW-pr.t)/DAY));
+  return `<div class="prot-box"><b>Protocolo nº ${esc(pr.n)}</b>
+      <span class="sub2">Aberto em ${fmt(pr.t)}${p.s==='resolvido'?'':` · sem resposta ${dd<1?'desde hoje':'há '+tempo(dd)}`}</span>
+      <button class="btn ghost" id="dProt">Corrigir protocolo</button></div>`;
+}
+function openProt(p){
+  const pr=S.prot[p.id]||{}, today=new Date().toISOString().slice(0,10);
+  const val=pr.t?new Date(pr.t).toISOString().slice(0,10):today;
+  modal(`<h2 id="mt">Registrar protocolo</h2>
+    <p class="sub2">Número que ${esc(CATS[p.c].o)} deu quando a associação abriu o pedido.</p>
+    <form id="protForm" novalidate style="display:grid;gap:12px">
+      <div class="field" id="fProtN"><label for="protN">Número do protocolo</label>
+        <input class="input" id="protN" maxlength="30" autocomplete="off" inputmode="text" value="${esc(pr.n||'')}" placeholder="Ex.: 2026123456">
+        <span class="ferr">${icon('alert','sm')}Digite o número do protocolo.</span></div>
+      <div class="field"><label for="protD">Data do pedido</label>
+        <input class="input" id="protD" type="date" max="${today}" value="${val}"></div>
+      <div class="row"><button type="button" class="btn sec" data-close>Cancelar</button><button class="btn pri">Salvar protocolo</button></div>
+    </form>`,
+  m=>{
+    const inp=m.querySelector('#protN');inp.focus();
+    m.querySelector('#protForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const n=inp.value.trim(),dv=m.querySelector('#protD').value;
+      m.querySelector('#fProtN').classList.toggle('err',!n);if(!n){inp.focus();return}
+      let t=dv?new Date(dv+'T12:00:00').getTime():Date.now();if(!(t<=Date.now()))t=Date.now();
+      const old=S.prot[p.id];S.prot[p.id]={n,t};
+      if(save()===false){if(old)S.prot[p.id]=old;else delete S.prot[p.id];toast('Não deu para salvar neste aparelho. Tente de novo.','alert');return}
+      closeModal();renderPanel();toast('Protocolo registrado.','check');
+    });
+  },null,'protocolo',{hint:'Protocolo'});
+}
 function paraOndeVai(p){
   const org=CATS[p.c].o;
   return `<div class="card" style="display:grid;gap:10px"><span class="eyebrow">Para onde vai</span>
@@ -54,7 +90,8 @@ function paraOndeVai(p){
         <li><b>Obra.</b> O ponto só fica resolvido quando os moradores confirmam.</li>
       </ol>
       <p class="sub2"><b>Órgão responsável:</b> ${esc(org)}</p>
-      <button class="btn pri full" id="dPedido">${icon('note')}Gerar pedido</button></div>`;
+      <button class="btn pri full" id="dPedido">${icon('note')}Gerar pedido</button>
+      ${protBox(p)}</div>`;
 }
 /* Texto pronto para a associação mandar ao órgão e ao vereador */
 function pedidoText(p){
@@ -69,9 +106,11 @@ function pedidoText(p){
     `Marcado no Mutirão ${d<1?'hoje':'há '+tempo(d)}`,
     `${n} ${n===1?'morador confirma':'moradores confirmam'} o problema`,
     `Situação: ${STATUS[p.s].n}`,
-    '',
-    'O que já aconteceu:'
   ];
+  const pr=S.prot[p.id];
+  if(pr)L.push(`Protocolo: nº ${pr.n}, aberto em ${fmt(pr.t)}`);
+  L.push('',
+    'O que já aconteceu:');
   timeline(p).forEach(e=>L.push(`- ${e.t>=NOW?'hoje':fmt(e.t)}: ${e.x}`));
   L.push('',
     `Local aproximado: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`,
@@ -777,6 +816,7 @@ function bindPanel(){
   on('dStreetView','click',()=>{if(p)openSVLayer(p.lat,p.lng,p.t);});
   on('dWhatsApp','click',()=>{if(p)shareWhatsApp(p);});
   on('dPedido','click',()=>{if(p)openPedido(p);});
+  on('dProt','click',()=>need(()=>{openDetail(p.id);openProt(p)},'registrar o protocolo'));
   on('noteCancel','click',()=>{$('#noteForm').hidden=true});
   on('noteForm','submit',e=>{e.preventDefault();const t=$('#noteTxt').value.trim(),f=$('#noteForm');if(!t){f.classList.add('err');$('#noteTxt').focus();return}
     (S.notes[p.id]=S.notes[p.id]||[]).push({x:t,t:Date.now()});save();renderPanel();toast('Nota publicada.','check')});
