@@ -177,19 +177,10 @@ function timeline(p){
   }
   return ev.sort((a,b)=>a.t-b.t);
 }
-const NOTES={
-  barreira:['Quando chove forte a gente dorme com medo.','A lona que colocaram já rasgou.','Já desceu terra no quintal da vizinha.','A Defesa Civil veio, olhou e foi embora.'],
-  alag:['A água entra na sala quando a maré enche.','Perdi geladeira e sofá na última chuva.','Limparam uma vez e entupiu de novo.','As crianças não vão pra escola quando alaga.'],
-  buraco:['Moto já caiu aí duas vezes.','Taparam com barro e abriu de novo.','O ônibus não sobe mais por causa do buraco.','De noite não dá pra ver, é perigoso.'],
-  esgoto:['O cheiro não deixa abrir a janela.','Vieram, mexeram e voltou a vazar.','Tem criança brincando perto dessa água.','Já liguei pro 0800 três vezes.'],
-  lixo:['O carro do lixo não passa aqui.','Quando chove o lixo desce e entope tudo.','Tem rato saindo de noite.','A gente limpou no mutirão, mas voltou.'],
-  obra:['Começaram a obra e sumiram.','Disseram que voltava em 30 dias. Já faz meses.','O material ficou largado na rua.','Ninguém sabe quem é o responsável.']
-};
-const WHO=['Morador(a) da rua','Vizinha da frente','Morador há 20 anos','Associação de moradores'];
 function notesOf(p){
   const out=[];
-  if(p.seed){const h=hash(p.id),pool=NOTES[p.c];for(let k=0;k<2;k++)out.push({who:WHO[(h+k)%WHO.length],x:pool[(h+k*3)%pool.length],t:NOW-Math.max(1,Math.round(p.d*(k?.2:.6)))*DAY})}
-  else if(p.desc)out.push({who:'Você',x:p.desc,t:p.created});
+  /* Só notas escritas de verdade: a descrição de quem marcou e as notas deste aparelho */
+  if(!p.seed&&p.desc)out.push({who:'Você',x:p.desc,t:p.created});
   return out.concat((S.notes[p.id]||[]).map(n=>({who:'Você',x:n.x,t:n.t})));
 }
 function photosOf(p){
