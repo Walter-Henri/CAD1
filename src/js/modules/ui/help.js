@@ -190,7 +190,7 @@ export function createHelp(deps) {
       lead: 'Esconde do mapa o que você não quer ver agora. Nada é apagado.',
       items: [
         ['Tipo', 'Alagamento, buraco, lixo e os outros.'],
-        ['Situação', 'Sem resposta, paliativo, com a associação, com o vereador ou resolvido.'],
+        ['Situação', 'Sem resposta, paliativo, com a associação, com o vereador, vistoria feita ou resolvido.'],
         ['Mostrar tudo', 'Marca todas as caixas de novo.'],
         ['Aplicar', 'Atualiza o mapa.']
       ],

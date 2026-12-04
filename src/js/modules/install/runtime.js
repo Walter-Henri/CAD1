@@ -136,16 +136,46 @@ function openPedido(p){
     m.querySelector('#pdWa').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener'));
   },null,'pedido',{hint:'Gerar pedido'});
 }
+/* Linha do tempo no caminho do pitch: votação, associação cobra, vistoria, paliativo ou obra.
+   Com protocolo registrado, a data do pedido vira o marco da cobrança e o resto se ajusta a ela. */
 function timeline(p){
-  const d=daysOf(p), reg=NOW-d*DAY, org=CATS[p.c].o, at=f=>reg+Math.round(d*f)*DAY;
+  const d=daysOf(p), reg=NOW-d*DAY, org=CATS[p.c].o, pr=S.prot[p.id], st=p.s;
+  const day=t=>reg+Math.round((t-reg)/DAY)*DAY;
+  const c0=pr?Math.max(reg,Math.min(pr.t,NOW)):day(reg+(NOW-reg)*.25);
+  const pre=f=>day(reg+(c0-reg)*f), pos=f=>day(c0+(NOW-c0)*f), dias=t=>tempo(Math.max(0,Math.round((NOW-t)/DAY)));
   const ev=[{t:reg,x:'Marcado no mapa por um morador'}];
-  if(apoios(p)>=10&&d>2)ev.push({t:at(.08),x:'10 vizinhos apoiaram'});
-  if(p.s==='paliativo'){ev.push({t:at(.3),x:`Paliativo: ${org} esteve no local`,c:'pal'});ev.push({t:at(.55),x:'O problema voltou',c:'bad'});ev.push({t:NOW,x:`Esperando solução de verdade há ${tempo(Math.round(d*.45))}`,c:'now'})}
-  else if(p.s==='associacao'){ev.push({t:at(.6),x:'A associação de moradores recebeu'});ev.push({t:NOW,x:'Está na votação do mês da associação',c:'now'})}
-  else if(p.s==='vereador'){ev.push({t:at(.4),x:'A associação de moradores recebeu'});ev.push({t:at(.6),x:'A associação levou ao vereador da região'});ev.push({t:NOW,x:`Esperando resposta há ${tempo(Math.round(d*.4))}`,c:'now'})}
-  else if(p.s==='resolvido'){ev.push({t:at(.4),x:'A associação levou ao vereador da região'});ev.push({t:at(.85),x:`${org} fez a obra`});ev.push({t:at(.95),x:'Moradores confirmaram que resolveu'})}
-  else ev.push({t:NOW,x:`Sem resposta do poder público há ${tempo(d)}`,c:'bad'});
-  return ev;
+  if(apoios(p)>=10&&d>2)ev.push({t:pre(.3),x:'10 vizinhos apoiaram'});
+  const votou=()=>ev.push({t:pre(.6),x:'Entrou na votação do mês'});
+  const cobrou=()=>ev.push({t:c0,x:pr?`A associação abriu o pedido na ${org} (protocolo nº ${pr.n}) e levou ao vereador`:`A associação levou à ${org} e ao vereador da região`});
+  const semResp=()=>ev.push({t:NOW,x:`Protocolo sem resposta ${Math.round((NOW-c0)/DAY)<1?'desde hoje':'há '+dias(c0)}`,c:'bad'});
+  if(st==='sem'){
+    if(pr){cobrou();semResp()}else ev.push({t:NOW,x:`Sem resposta do poder público há ${tempo(d)}`,c:'bad'});
+  }else if(st==='associacao'){
+    votou();ev.push({t:pre(.8),x:'A associação de moradores recebeu'});
+    if(pr){cobrou();semResp()}else ev.push({t:NOW,x:'A associação vai abrir o pedido e levar ao vereador',c:'now'});
+  }else if(st==='vereador'){
+    votou();cobrou();
+    if(pr)semResp();else ev.push({t:NOW,x:`Esperando vistoria há ${dias(c0)}`,c:'now'});
+  }else if(st==='vistoria'){
+    votou();cobrou();ev.push({t:pos(.3),x:`Vistoria feita: ${org} esteve no local`});
+    ev.push({t:NOW,x:`Esperando a obra há ${dias(pos(.3))}`,c:'now'});
+  }else if(st==='paliativo'){
+    if(p.seed){
+      votou();cobrou();ev.push({t:pos(.25),x:`Vistoria feita: ${org} esteve no local`});
+      ev.push({t:pos(.4),x:p.c==='barreira'?'Paliativo: colocaram só a lona':`Paliativo: ${org} fez só um reparo provisório`,c:'pal'});
+      ev.push({t:pos(.65),x:'O problema voltou. O ponto continua no ranking e volta para a votação',c:'bad'});
+      ev.push({t:NOW,x:`Esperando solução de verdade há ${dias(pos(.4))}`,c:'now'});
+    }else{
+      ev.push({t:reg,x:'Antes do Mutirão: fizeram um paliativo e o problema voltou',c:'pal'});
+      if(pr)cobrou();
+      ev.push({t:NOW,x:`Esperando solução de verdade há ${tempo(d)}`,c:'now'});
+    }
+  }else if(st==='resolvido'){
+    votou();cobrou();ev.push({t:pos(.25),x:`Vistoria feita: ${org} esteve no local`});
+    ev.push({t:pos(.8),x:p.c==='barreira'?'Obra de contenção concluída':`${org} fez a obra`});
+    ev.push({t:pos(.95),x:'Moradores confirmaram que resolveu'});
+  }
+  return ev.sort((a,b)=>a.t-b.t);
 }
 const NOTES={
   barreira:['Quando chove forte a gente dorme com medo.','A lona que colocaram já rasgou.','Já desceu terra no quintal da vizinha.','A Defesa Civil veio, olhou e foi embora.'],
@@ -598,7 +628,7 @@ function renderPanel(){
 function vMapa(){
   const pts=shown(), b=map.getBounds(), here=pts.filter(p=>b.contains([p.lat,p.lng])).sort((a,c)=>apoios(c)-apoios(a));
   const tot=all().reduce((s,p)=>s+apoios(p),0), sem=all().filter(p=>p.s==='sem'||p.s==='paliativo').length;
-  const filtered=S.filt.cats.size<6||S.filt.st.size<5;
+  const filtered=S.filt.cats.size<Object.keys(CATS).length||S.filt.st.size<Object.keys(STATUS).length;
   return `<div class="pin-inner">
     <div class="ph"><span class="eyebrow">Recife · mapa dos moradores</span><h2>O que o bairro está vendo</h2>
       <p>Veja o que os vizinhos marcaram: obra que não veio, obra que não resolveu e paliativo. Ver é livre; para marcar, apoiar ou votar, entre na sua conta.</p></div>
@@ -676,7 +706,7 @@ function vRanking(){
       <div class="rank-vote-row">${listItem(p)}
         ${voteOptsIn(String(p.r)).some(o=>o.id===p.id)
           ?`<button type="button" class="btn sec btn-vote-quick" data-go-vote="${p.id}" data-area-r="${p.r}">${icon('vote','sm')} Votar neste problema</button>`
-          :`<p class="sub2 vote-off">${p.s==='vereador'?'Já foi levado ao vereador.':'Ainda fora da votação: entram os 3 mais apoiados da região.'}</p>`}
+          :`<p class="sub2 vote-off">${p.s==='vereador'?'Já foi levado ao vereador.':p.s==='vistoria'?'Já teve vistoria. Agora a cobrança é pela obra.':'Ainda fora da votação: entram os 3 mais apoiados da região.'}</p>`}
       </div></li>`).join('')||'<li class="note">Nenhum problema aberto nesta região.</li>'}</ol>
     <div class="sticky-cta"><button class="btn acc full" id="toVote">${icon('vote')}Ir para a votação do mês</button></div>
   </div>`;
