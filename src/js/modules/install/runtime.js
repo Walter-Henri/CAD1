@@ -35,6 +35,26 @@ const apoios=p=>p.seed?p.a+(S.supported.has(p.id)?1:0):p.a;
 const shown=()=>all().filter(p=>S.filt.cats.has(p.c)&&S.filt.st.has(p.s));
 
 
+/* Por onde a associação abre o pedido, por tipo de problema (canais oficiais) */
+const CANAL={
+  barreira:'Defesa Civil do Recife: 0800 081 3400 (24h, grátis), 3036-4873 ou app Conecta Recife',
+  alag:'Emlurb: 156 ou app Conecta Recife',
+  buraco:'Emlurb: 156 ou app Conecta Recife',
+  lixo:'Emlurb: 156 ou app Conecta Recife',
+  esgoto:'Compesa: 0800 081 0195 ou app Compesa',
+  obra:'Prefeitura do Recife: app ou site Conecta Recife'
+};
+function paraOndeVai(p){
+  const org=CATS[p.c].o;
+  return `<div class="card" style="display:grid;gap:10px"><span class="eyebrow">Para onde vai</span>
+      <ol class="go-steps">
+        <li><b>O bairro vota.</b> Os 3 problemas mais apoiados de cada região entram na votação do mês.</li>
+        <li><b>A associação cobra.</b> Abre o pedido na ${esc(CANAL[p.c])} e leva ao vereador da região.</li>
+        <li><b>Vistoria.</b> ${esc(org)} vai ao local. Se vier só paliativo, o ponto continua no ranking e volta para a votação.</li>
+        <li><b>Obra.</b> O ponto só fica resolvido quando os moradores confirmam.</li>
+      </ol>
+      <p class="sub2"><b>Órgão responsável:</b> ${esc(org)}</p></div>`;
+}
 function timeline(p){
   const d=daysOf(p), reg=NOW-d*DAY, org=CATS[p.c].o, at=f=>reg+Math.round(d*f)*DAY;
   const ev=[{t:reg,x:'Marcado no mapa por um morador'}];
@@ -551,9 +571,7 @@ function vDetalhe(){
     ${p.ref?`<p class="sub2">${icon('pin','sm')} Referência: ${esc(p.ref)} (visível só para a associação)</p>`:''}
     <section style="display:grid;gap:12px"><h3 class="sec">O que já aconteceu</h3>
       <ol class="tl">${tl.map(e=>`<li class="${e.c||''}"><time>${e.c==='now'||e.c==='bad'&&e.t===NOW?'agora':fmt(e.t)}</time>${esc(e.x)}</li>`).join('')}</ol></section>
-    <div class="card" style="display:grid;gap:6px"><span class="eyebrow">Para onde vai</span>
-      <p><b>Órgão responsável:</b> ${CATS[p.c].o}</p>
-      <p class="sub2">Os 3 problemas mais apoiados de cada região entram na votação do mês. A associação de moradores leva os mais votados ao vereador.</p></div>
+    ${paraOndeVai(p)}
     <section style="display:grid;gap:10px"><h3 class="sec">Notas dos moradores (${nt.length})</h3>
       <div class="notes">${nt.map(x=>`<div class="nt"><small>${esc(x.who)} · ${x.t>=NOW-DAY?'hoje':'há '+tempo(Math.round((NOW-x.t)/DAY))}</small>${esc(x.x)}</div>`).join('')||'<p class="sub2">Ninguém escreveu ainda.</p>'}</div></section>
     ${p.seed?'<p class="example">Ponto de exemplo</p>':''}

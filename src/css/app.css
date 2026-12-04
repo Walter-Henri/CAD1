@@ -10,6 +10,7 @@
  *   components/*              → UI do painel, overlays, pickbar
  *   base/animations.css       → keyframes
  *   features/fase1.css        → pânico e obras
+ *   features/pitch.css        → telas alinhadas ao pitch final
  */
 @import url('./tokens/design-tokens.css');
 @import url('./base/reset.css');
@@ -23,5 +24,6 @@
 @import url('./map/layers.css');
 @import url('./components/pickbar.css');
 @import url('./features/fase1.css');
+@import url('./features/pitch.css');
 /* Último na cascata: trava mobile sem alterar o painel desktop (≥960px). */
 @import url('./layout/mobile-lock.css');
