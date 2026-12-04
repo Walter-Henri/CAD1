@@ -1616,59 +1616,43 @@ function bindNewFeatures(v,on){
 
 
 
+/* Boas-vindas em 3 passos (slide 9): marque, apoie, vote */
 function maybeOnboard(){
   try{if(localStorage.getItem('mutirao.onboarded')==='1')return}catch(e){return}
-  let busy=false;
-  const step1=`<h2 id="mt">Bem-vindo ao Mutirão</h2>
-    <p class="sub2">Este mapa é feito pelos moradores. Não é site da prefeitura.</p>
-    <ol class="onboard-steps">
-      <li><span class="n">1</span><span><b>Ver o mapa</b> — toque nos pinos coloridos para abrir cada problema.</span></li>
-      <li><span class="n">2</span><span><b>Contar um problema</b> — use o botão amarelo “Adicionar ponto” e marque o local.</span></li>
-      <li><span class="n">3</span><span><b>Apoiar e votar</b> — no Ranking e na Votação do mês você ajuda a priorizar.</span></li>
-    </ol>
-    <p class="note">${icon('users')}<span>No celular, o menu fica na barra de baixo: Mapa, Ranking, Votação, Alertas e Conta.</span></p>
-    <button type="button" class="btn acc full" id="onboardOk">Entendi, vamos lá</button>`;
-  const step2=`<h2 id="mt">Antes de continuar</h2>
-    <p class="sub2" style="margin-bottom:8px">Deseja que esta mensagem de boas-vindas <b>não apareça novamente</b>?</p>
-    <div class="onboard-choice" style="display:grid;gap:10px;margin-top:8px">
-      <button type="button" class="btn acc full" id="onboardNever">Sim, não mostrar novamente</button>
-      <button type="button" class="btn sec full" id="onboardAgain">Não, continuar mostrando</button>
-    </div>
-    <p class="note" style="margin-top:12px">${icon('note','sm')}<span>Você pode reler as instruções a qualquer momento pelo botão <b>?</b>.</span></p>`;
-  modal(step1, sc=>{
+  const PASSOS=[
+    {t:'Marque o problema',x:'Toque no botão amarelo <b>Adicionar ponto</b>, escolha o lugar no mapa e conte o que está acontecendo. Seu nome não aparece no mapa.'},
+    {t:'Apoie',x:'Viu um problema que já está no mapa? Abra o ponto e toque em <b>Eu também vejo isso</b>. Quanto mais vizinhos apoiam, mais peso o problema tem.'},
+    {t:'Vote',x:'Os 3 problemas mais apoiados de cada região entram na <b>votação do mês</b>. A associação leva o mais votado ao órgão responsável e ao vereador.'}
+  ];
+  let i=0;
+  const html=()=>{
+    const ps=PASSOS[i],last=i===PASSOS.length-1;
+    return `<p class="eyebrow">Bem-vindo ao Mutirão · passo ${i+1} de ${PASSOS.length}</p>
+      <div class="ob-dots" aria-hidden="true">${PASSOS.map((_,k)=>`<i${k===i?' class="on"':''}></i>`).join('')}</div>
+      <div class="ob-step"><span class="n">${i+1}</span><h2 id="mt">${ps.t}</h2></div>
+      <p>${ps.x}</p>
+      ${i===0?'<p class="sub2">Ver o mapa é livre e não precisa de conta. O Mutirão é feito pelos moradores, não é site da prefeitura.</p>':''}
+      ${last?'<label class="ob-never"><input type="checkbox" id="obNever" checked> Não mostrar de novo</label>':''}
+      <div class="row">
+        ${last?'':'<button type="button" class="btn ghost" id="obSkip">Pular</button>'}
+        <button type="button" class="btn acc full" id="obNext">${last?'Começar':'Próximo'}</button>
+      </div>
+      <p class="sub2">Para rever, use a Ajuda no topo de cada tela.</p>`;
+  };
+  const finish=never=>{if(never){try{localStorage.setItem('mutirao.onboarded','1')}catch(e){}}closeModal(false)};
+  modal(html(),sc=>{
     const body=sc.querySelector('#modalBody');
-    const goStep2=()=>{
-      if(busy)return;
-      busy=true;
-      const ok=sc.querySelector('#onboardOk');
-      if(ok)ok.disabled=true;
-      if(body){
-        body.style.opacity='0';
-        body.style.transition='opacity .18s ease';
-        setTimeout(()=>{
-          body.innerHTML=step2;
-          body.style.opacity='1';
-          busy=false;
-          const never=sc.querySelector('#onboardNever');
-          const again=sc.querySelector('#onboardAgain');
-          const finish=(hideForever)=>{
-            if(busy)return;
-            busy=true;
-            if(never)never.disabled=true;
-            if(again)again.disabled=true;
-            if(hideForever){
-              try{localStorage.setItem('mutirao.onboarded','1')}catch(e){}
-            }
-            closeModal(false);
-          };
-          never&&never.addEventListener('click',()=>finish(true));
-          again&&again.addEventListener('click',()=>finish(false));
-          never&&never.focus();
-        },180);
-      }
+    const bind=()=>{
+      const nx=body.querySelector('#obNext'),sk=body.querySelector('#obSkip');
+      nx.addEventListener('click',()=>{
+        if(i<PASSOS.length-1){i++;body.innerHTML=html();bind();return}
+        const nv=body.querySelector('#obNever');finish(!nv||nv.checked);
+      });
+      sk&&sk.addEventListener('click',()=>finish(true));
+      nx.focus();
     };
-    sc.querySelector('#onboardOk')?.addEventListener('click',goStep2);
-  }, null, 'mapa', {hideClose:true, lockScrim:true, hint:'Boas-vindas'});
+    bind();
+  },null,'mapa',{hideClose:true,lockScrim:true,hint:'Boas-vindas'});
 }
 
 function boot() {

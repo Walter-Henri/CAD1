@@ -4,3 +4,12 @@
 .pedido-txt{min-height:220px;font-size:14px;line-height:1.45;white-space:pre-wrap}
 .prot-box{display:grid;gap:4px;padding:12px;border-radius:12px;border:2px solid var(--primary);background:var(--primary-soft)}
 .prot-box .btn{justify-self:start;padding-left:0}
+.ob-dots{display:flex;gap:6px}
+.ob-dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.ob-dots i.on{background:var(--primary)}
+.ob-step{display:flex;align-items:center;gap:12px}
+.ob-step h2{margin:0}
+.ob-step .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#0B0B0F;font-weight:900;font-size:18px;display:grid;place-items:center;border:2px solid #0B0B0F}
+.ob-never{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}
+.ob-never input{width:22px;height:22px}
+.ob-dots ~ .row{margin-bottom:10px}
