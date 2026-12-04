@@ -8,6 +8,11 @@ export function installRuntime(app) {
 
   let tileBase = null;
 
+/* Módulos fora do pitch final: pânico, obras, mensagens, painel do líder, mapa de calor,
+   tema escuro e Street View. O código continua aqui; troque para true para reativar. */
+const EXTRAS=false;
+if(!EXTRAS)document.documentElement.dataset.theme='light';
+
 /* ---------- estado ---------- */
 const KEY='mutirao.v1';
 let saved={};
@@ -314,7 +319,7 @@ function bairroAt(lat,lng){
 const panel=$('#panel');
 const NAVOF={mapa:'mapa',detalhe:'mapa',pick:'mapa',adicionar:'mapa',sucesso:'mapa',ranking:'ranking',votacao:'votacao',conta:'conta',alertas:'alertas',panico:'alertas',panicoAdd:'alertas',panicoDetalhe:'alertas',mensagens:'alertas',lider:'alertas',obras:'alertas',obraAdd:'alertas',obraDetalhe:'alertas'};
 const hist=[];
-const HASH_VIEWS=new Set(['ranking','votacao','conta','adicionar','sucesso','alertas','panico','panicoAdd','mensagens','lider','obras','obraAdd']);
+const HASH_VIEWS=new Set(['ranking','votacao','conta','adicionar','sucesso','alertas'].concat(EXTRAS?['panico','panicoAdd','mensagens','lider','obras','obraAdd']:[]));
 function hashToken(v){
   if(v==='detalhe'&&S.sel)return String(S.sel);
   if(v==='panicoDetalhe'&&S.selP)return 'panico:'+S.selP;
@@ -378,11 +383,11 @@ function toggleTheme(){
 function renderTop(){
   const dark=isDark();
   const themeBtn=`<button class="btn-theme" id="themeBtn" aria-label="${dark?'Mudar para tema claro':'Mudar para tema escuro'}" title="${dark?'Tema claro':'Tema escuro'}">${dark?icon('sun'):icon('moon')}</button>`;
-  $('#topright').innerHTML=themeBtn+(S.user
+  $('#topright').innerHTML=(EXTRAS?themeBtn:'')+(S.user
     ?`<button class="avatar" id="avBtn" aria-label="Sua conta, ${esc(S.user.name)}">${esc(S.user.name[0].toUpperCase())}</button>`
     :`<button class="btn-login" id="loginBtn">${icon('user','sm')}Entrar</button>`);
   const b=$('#avBtn')||$('#loginBtn');b.addEventListener('click',()=>go('conta'));
-  $('#themeBtn').addEventListener('click',toggleTheme);
+  if(EXTRAS)$('#themeBtn').addEventListener('click',toggleTheme);
 }
 
 /* ---------- tile base OpenStreetMap (sem API key) ---------- */
@@ -585,7 +590,7 @@ function vMapa(){
     <div class="stats"><div><b>${all().length}</b><span>pontos</span></div><div><b>${tot}</b><span>apoios</span></div><div><b>${sem}</b><span>esperando solução</span></div></div>
     <div class="nav-hint-card">
       <b>Menu principal (sempre à mão)</b>
-      <p class="sub2">No celular: barra de baixo com Mapa, Ranking, Votação, Alertas e Conta. No computador: menu no topo. No mapa: botões amarelo e vermelho no canto.</p>
+      <p class="sub2">No celular: barra de baixo com Mapa, Ranking, Votação, Alertas e Conta. No computador: menu no topo. No mapa: botão amarelo para adicionar ponto e Mais ações no canto.</p>
       <div class="row">
         <button type="button" class="btn sec" data-go="ranking">${icon('rank','sm')}Ranking</button>
         <button type="button" class="btn sec" data-go="votacao">${icon('vote','sm')}Votação</button>
@@ -622,7 +627,7 @@ function vDetalhe(){
       <button class="btn sec" id="dPhoto">${icon('camera')}Enviar foto</button>
       <button class="btn sec" id="dNote">${icon('note')}Adicionar nota</button>
       <button class="btn sec" id="dShare">${icon('share')}Compartilhar</button>
-      <button class="btn sec" id="dStreetView">${icon('ext')}Street View</button>
+      ${EXTRAS?`<button class="btn sec" id="dStreetView">${icon('ext')}Street View</button>`:''}
       <button class="btn-wa" id="dWhatsApp">${icon('whatsapp','sm')}WhatsApp</button></div>
     <form id="noteForm" class="field" hidden novalidate>
       <label for="noteTxt">Sua nota</label>
@@ -693,7 +698,7 @@ function vLogin(){
     ${c?`<div class="field" id="fName"><label for="lgName">Como quer ser chamado(a)</label><input class="input" id="lgName" autocomplete="nickname" placeholder="Ex.: Marluce"><span class="hint">Aparece só para você. No mapa ninguém vê seu nome.</span><span class="ferr">${icon('alert','sm')}Digite um nome.</span></div>`:''}
     <div class="field" id="fUser"><label for="lgUser">Login</label><input class="input" id="lgUser" autocomplete="username" placeholder="E-mail ou celular"><span class="ferr">${icon('alert','sm')}Digite seu e-mail ou celular.</span></div>
     <div class="field" id="fPass"><label for="lgPass">Senha</label><input class="input" id="lgPass" type="password" autocomplete="${c?'new-password':'current-password'}"><span class="ferr">${icon('alert','sm')}A senha precisa ter pelo menos 4 caracteres.</span></div>
-    <div class="field" id="fBairro"><label for="lgBairro">Seu bairro</label><select class="select" id="lgBairro"><option value="">Escolha o bairro</option>${(BAIRROS.features||[]).map(f=>f.properties.n).sort((a,b)=>a.localeCompare(b,'pt')).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select><span class="hint">As mensagens e o painel do líder usam este bairro.</span><span class="ferr">${icon('alert','sm')}Escolha o bairro onde você mora.</span></div>
+    <div class="field" id="fBairro"><label for="lgBairro">Seu bairro</label><select class="select" id="lgBairro"><option value="">Escolha o bairro</option>${(BAIRROS.features||[]).map(f=>f.properties.n).sort((a,b)=>a.localeCompare(b,'pt')).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select><span class="hint">Usado para mostrar os problemas da sua região.</span><span class="ferr">${icon('alert','sm')}Escolha o bairro onde você mora.</span></div>
     <button class="btn pri full">${c?'Criar conta':'Entrar'}</button>
     <button type="button" class="btn ghost" id="lgToggle">${c?'Já tenho conta. Entrar':'Ainda não tem conta? Criar conta'}</button>
     <div class="note">${icon('lock')}<span>Protótipo: qualquer e-mail ou celular com senha de 4 ou mais caracteres funciona. Nada sai do seu navegador.</span></div>
@@ -713,10 +718,10 @@ function vConta(){
         </div>
         <button class="btn ghost" id="logout">Sair</button>
       </div>
-      <div class="conta-actions">
+      ${EXTRAS?`<div class="conta-actions">
         <button class="btn sec" id="goMsgs">${icon('note','sm')}Mensagens</button>
         <button class="btn sec" id="goLider">${icon('users','sm')}Painel do líder</button>
-      </div>
+      </div>`:''}
     </div>
     <div class="stats"><div><b>${mine.length}</b><span>pontos marcados</span></div><div><b>${sup}</b><span>apoios dados</span></div><div><b>${votes}</b><span>votos</span></div></div>
     <section style="display:grid;gap:10px"><h3 class="sec">Seus pontos</h3>
@@ -1076,6 +1081,7 @@ function choose(i,inp){
 /* ---------- menu, filtros, legenda ---------- */
 const menu=$('#menu'),btnMore=$('#btnMore');
 function closeMenu(){menu.hidden=true;btnMore.setAttribute('aria-expanded','false')}
+if(!EXTRAS)$('#btnPanico').hidden=true;
 $('#btnPanico').addEventListener('click',()=>need(()=>{S.draft={};go('panicoAdd')},'registrar um perigo'));
 btnMore.addEventListener('click',e=>{
   e.stopPropagation();if(!menu.hidden){closeMenu();return}
@@ -1085,9 +1091,9 @@ btnMore.addEventListener('click',e=>{
       <button type="button" class="iconbtn" id="menuClose" aria-label="Fechar menu">${icon('close')}</button>
     </div>
     <button data-m="fit">${icon('expand')}Ver Recife inteiro</button>
-    <button data-m="panico">${icon('siren')}Alertas de pânico</button>
+    ${EXTRAS?`<button data-m="panico">${icon('siren')}Alertas de pânico</button>
     <button data-m="obras">${icon('obra')}Obras públicas</button>
-    <button data-m="choro" id="choroToggle" class="${choroOn?'active':''}" aria-pressed="${choroOn}">${icon('rank')}${choroOn?'Ocultar':'Ver'} mapa de calor</button>
+    <button data-m="choro" id="choroToggle" class="${choroOn?'active':''}" aria-pressed="${choroOn}">${icon('rank')}${choroOn?'Ocultar':'Ver'} mapa de calor</button>`:''}
     <button data-m="risk" id="riskToggle" class="${riskVisible?'rk-on':''}" aria-pressed="${riskVisible}">${icon('alert')}${riskVisible?'Ocultar':'Ver'} riscos oficiais</button>
     <button data-m="filt">${icon('filter')}Filtrar pontos</button>
     <button data-m="morro" aria-pressed="${S.morro}">${icon('layers')}Destacar bairros de morro<span class="switch"></span></button>
@@ -1211,7 +1217,7 @@ function panicoBadge(sev){
 const pgLayer=L.layerGroup().addTo(map);
 const ogLayer=L.layerGroup().addTo(map);
 function renderPanicoMarkers(){
-  pgLayer.clearLayers();
+  pgLayer.clearLayers();if(!EXTRAS)return;
   S.panics.filter(p=>p.pSt!=='resolvido').forEach(p=>{
     const col=(PANICO_SEV[p.sev]||PANICO_SEV.critico).color;
     const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',
@@ -1222,7 +1228,7 @@ function renderPanicoMarkers(){
   });
 }
 function renderObraMarkers(){
-  ogLayer.clearLayers();
+  ogLayer.clearLayers();if(!EXTRAS)return;
   S.obras.forEach(o=>{
     const st=computeObraStatus(o),col=OBRA_ST[st].color;
     const m=L.marker([o.lat,o.lng],{icon:L.divIcon({className:'',
@@ -1454,7 +1460,23 @@ function vLider(){
   </div>`;
 }
 
+/* Alertas do pitch: telefone da Defesa Civil, riscos oficiais e a situação dos pontos que você acompanha */
+function vAlertasPitch(){
+  const seg=[...S.mine,...seedPts.filter(p=>S.supported.has(p.id))];
+  return `<div class="pin-inner">
+    <div class="ph"><span class="eyebrow">Alertas</span><h2>Seus pontos e avisos</h2>
+      <p>Acompanhe em que pé está cada problema que você marcou ou apoia.</p></div>
+    <div class="alert">${icon('alert')}<div><b>Em perigo agora?</b> Ligue para a Defesa Civil do Recife: <b>0800 081 3400</b> (24h, grátis). Bombeiros 193. SAMU 192.</div></div>
+    <button class="btn sec full" id="alRisk">${icon('alert','sm')}${riskVisible?'Ocultar':'Ver'} áreas de risco oficiais no mapa</button>
+    <section style="display:grid;gap:10px"><h3 class="sec">Pontos que você acompanha (${S.user?seg.length:0})</h3>
+      ${!S.user?`<p class="note">${icon('lock')}<span>Entre na sua conta para acompanhar os pontos que você marcou ou apoiou.</span></p><button class="btn pri" id="alertLogin">${icon('user','sm')}Entrar</button>`
+        :seg.length?`<div class="list">${seg.map(p=>listItem(p,stChip(p.s))).join('')}</div>`
+        :`<p class="note">${icon('users')}<span>Você ainda não acompanha nenhum ponto. Abra um ponto no mapa e toque em Apoiar.</span></p>`}
+    </section>
+    <p class="foot-note">Feito pela comunidade. Não é um site da prefeitura.</p></div>`;
+}
 function vAlertas(){
+  if(!EXTRAS)return vAlertasPitch();
   const nPanico=S.panics.filter(p=>p.pSt!=='resolvido').length;
   if(S.user&&S.user.role==='lider') return vLider();
   if(!S.user) return `<div class="pin-inner">
@@ -1481,7 +1503,7 @@ function vAlertas(){
 
 function bindNewFeatures(v,on){
   if(typeof on!=='function'){on=(id,ev,fn)=>{const el=panel.querySelector('#'+id);if(el)el.addEventListener(ev,fn)};}
-  if(v==='alertas'){on('goToPanico','click',()=>go('panico'));on('goToMsgs','click',()=>go('mensagens'));on('goToObras','click',()=>go('obras'));on('alertLogin','click',()=>go('conta'));}
+  if(v==='alertas'){on('alRisk','click',()=>{if(!riskVisible)toggleRiskLayer();go('mapa');fitRecife()});on('goToPanico','click',()=>go('panico'));on('goToMsgs','click',()=>go('mensagens'));on('goToObras','click',()=>go('obras'));on('alertLogin','click',()=>go('conta'));}
   if(v==='panico'){
     on('btnNovoPanico','click',()=>{if(!S.user){toast('Faça login para registrar','user');return;}S.draft={};go('panicoAdd');});
     document.querySelectorAll('.panic-card').forEach(c=>c.addEventListener('click',()=>{S.selP=c.dataset.pid;go('panicoDetalhe');}));
@@ -1612,8 +1634,8 @@ function boot() {
   renderPanicoMarkers();renderObraMarkers();
   const h=decodeURIComponent((location.hash||'').slice(1));
   if(h&&byId(h))openDetail(h);
-  else if(h.startsWith('panico:')){const id=h.slice(7);if(S.panics.some(p=>p.id===id)){S.selP=id;go('panicoDetalhe')}else go('panico')}
-  else if(h.startsWith('obra:')){const id=h.slice(5);if(S.obras.some(o=>o.id===id)){S.selO=id;go('obraDetalhe')}else go('obras')}
+  else if(EXTRAS&&h.startsWith('panico:')){const id=h.slice(7);if(S.panics.some(p=>p.id===id)){S.selP=id;go('panicoDetalhe')}else go('panico')}
+  else if(EXTRAS&&h.startsWith('obra:')){const id=h.slice(5);if(S.obras.some(o=>o.id===id)){S.selO=id;go('obraDetalhe')}else go('obras')}
   else if(HASH_VIEWS.has(h))go(h);
   else go('mapa');
   setTimeout(maybeOnboard, 400);
