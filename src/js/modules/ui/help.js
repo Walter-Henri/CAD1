@@ -9,7 +9,7 @@ export function createHelp(deps) {
       lead: 'Aqui você vê os problemas que os moradores marcaram em Recife.',
       items: [
         ['Lista ao lado (ou embaixo no celular)', 'Mostra os pontos desta parte do mapa. Toque num item para abrir a ficha.'],
-        ['Adicionar ponto', 'Marca um problema novo. O mapa pede o lugar exato.'],
+        ['Adicionar ponto', 'Marca um problema novo. No mapa, o ponto aparece em local aproximado e sem o seu nome.'],
         ['PÂNICO', 'Para um perigo acontecendo agora, como alagamento ou deslizamento.'],
         ['Mais ações', 'Mapa de calor, riscos oficiais, filtros e legenda.'],
         ['Busca', 'Digite o nome do bairro ou do problema.']
@@ -78,7 +78,7 @@ export function createHelp(deps) {
     },
     pick: {
       title: 'Escolher o lugar',
-      lead: 'O pino amarelo é o lugar do problema. Mova o mapa até ele ficar em cima do ponto certo.',
+      lead: 'O pino amarelo é o lugar do problema. Mova o mapa até ele ficar em cima do ponto certo. Ao publicar, o ponto aparece em local aproximado.',
       items: [
         ['Buscar rua', 'Digite o endereço e escolha na lista.'],
         ['GPS', 'Usa onde você está agora, se o celular permitir.'],

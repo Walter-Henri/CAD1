@@ -1052,7 +1052,9 @@ function submitAdd(e){
   $('#fCat').classList.toggle('err',!d.c);if(!d.c)ok=false;
   $('#fTitle').classList.toggle('err',!(d.t||'').trim());if(!(d.t||'').trim())ok=false;
   if(!ok){(panel.querySelector('.field.err input')||panel.querySelector('.field.err')).focus?.();panel.querySelector('.field.err').scrollIntoView({block:'center',behavior:'smooth'});return}
-  const p={id:'u'+Date.now(),t:d.t.trim(),c:d.c,s:d.pal==='paliativo'?'paliativo':'sem',b:d.b,r:d.r,a:1,lat:d.lat,lng:d.lng,created:Date.now(),ref:(d.ref||'').trim(),desc:(d.desc||'').trim(),photos:d.photos||[]};
+  /* Privacidade: o ponto publicado fica em local aproximado (3 casas decimais, cerca de 100 m) */
+  const lat=+(+d.lat).toFixed(3),lng=+(+d.lng).toFixed(3);
+  const p={id:'u'+Date.now(),t:d.t.trim(),c:d.c,s:d.pal==='paliativo'?'paliativo':'sem',b:d.b,r:d.r,a:1,lat,lng,created:Date.now(),ref:(d.ref||'').trim(),desc:(d.desc||'').trim(),photos:d.photos||[]};
   S.mine.push(p);
   const salvo=save();
   if(salvo===false){
