@@ -24,6 +24,7 @@ export function createHelp(deps) {
         ['Enviar foto', 'Mostra como o lugar está. Só entra quem tem conta.'],
         ['Adicionar nota', 'Um recado curto dos moradores.'],
         ['Compartilhar e WhatsApp', 'Manda o ponto para outra pessoa.'],
+        ['Gerar pedido', 'Monta o texto que a associação manda ao órgão responsável e ao vereador.'],
         ['Street View', 'Abre a foto da rua, quando existir.']
       ],
       steps: 'Leia a ficha de cima para baixo. Se não couber, role a janela. Voltar ou X fecham e mostram o mapa.'
@@ -194,6 +195,16 @@ export function createHelp(deps) {
         ['Aplicar', 'Atualiza o mapa.']
       ],
       steps: 'Deixe marcado só o que interessa e toque em Aplicar.'
+    },
+    pedido: {
+      title: 'Gerar pedido',
+      lead: 'Um texto pronto para a associação cobrar o órgão responsável e o vereador.',
+      items: [
+        ['O texto', 'Junta o problema, o bairro, quantos vizinhos apoiam e o que já aconteceu.'],
+        ['Copiar texto', 'Para colar no app Conecta Recife, num e-mail ou no grupo.'],
+        ['Mandar no WhatsApp', 'Abre o WhatsApp com o texto pronto.']
+      ],
+      steps: 'Mande o pedido pelo canal indicado e guarde o número do protocolo.'
     },
     entrar: {
       title: 'Por que pedir conta',

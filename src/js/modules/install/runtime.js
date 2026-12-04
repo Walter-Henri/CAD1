@@ -53,7 +53,49 @@ function paraOndeVai(p){
         <li><b>Vistoria.</b> ${esc(org)} vai ao local. Se vier só paliativo, o ponto continua no ranking e volta para a votação.</li>
         <li><b>Obra.</b> O ponto só fica resolvido quando os moradores confirmam.</li>
       </ol>
-      <p class="sub2"><b>Órgão responsável:</b> ${esc(org)}</p></div>`;
+      <p class="sub2"><b>Órgão responsável:</b> ${esc(org)}</p>
+      <button class="btn pri full" id="dPedido">${icon('note')}Gerar pedido</button></div>`;
+}
+/* Texto pronto para a associação mandar ao órgão e ao vereador */
+function pedidoText(p){
+  const org=CATS[p.c].o, d=daysOf(p), n=apoios(p);
+  const lat=(+p.lat).toFixed(3), lng=(+p.lng).toFixed(3);
+  const L=[
+    `Pedido da associação de moradores para ${org}`,
+    '',
+    `Problema: ${p.t}`,
+    `Tipo: ${CATS[p.c].n}`,
+    `Bairro: ${p.b} (Região ${RPA[p.r]})`,
+    `Marcado no Mutirão ${d<1?'hoje':'há '+tempo(d)}`,
+    `${n} ${n===1?'morador confirma':'moradores confirmam'} o problema`,
+    `Situação: ${STATUS[p.s].n}`,
+    '',
+    'O que já aconteceu:'
+  ];
+  timeline(p).forEach(e=>L.push(`- ${e.t>=NOW?'hoje':fmt(e.t)}: ${e.x}`));
+  L.push('',
+    `Local aproximado: https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`,
+    `Fotos e apoios: ${location.origin}${location.pathname}#${p.id}`,
+    '',
+    'Pedimos vistoria e solução definitiva. Ninguém cobra sozinho.');
+  return L.join('\n');
+}
+function openPedido(p){
+  const txt=pedidoText(p);
+  modal(`<h2 id="mt">Pedido pronto</h2>
+    <p class="sub2">Mande este texto para: <b>${esc(CANAL[p.c])}</b>. Por telefone, leia o texto. No app, cole na solicitação. Depois leve a mesma cópia ao vereador da região.</p>
+    <textarea class="textarea pedido-txt" id="pdTxt" readonly>${esc(txt)}</textarea>
+    <div class="row"><button class="btn sec" id="pdCopy">${icon('note','sm')}Copiar texto</button><button class="btn-wa" id="pdWa">${icon('whatsapp','sm')}Mandar no WhatsApp</button></div>
+    <button class="btn ghost" data-close>Fechar</button>`,
+  m=>{
+    const ta=m.querySelector('#pdTxt');
+    m.querySelector('#pdCopy').addEventListener('click',()=>{
+      const ok=()=>toast('Pedido copiado.','check');
+      const manual=()=>{ta.focus();ta.select();toast('Selecionamos o texto. Copie e cole onde quiser.','note')};
+      try{navigator.clipboard.writeText(txt).then(ok,manual)}catch(e){manual()}
+    });
+    m.querySelector('#pdWa').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener'));
+  },null,'pedido',{hint:'Gerar pedido'});
 }
 function timeline(p){
   const d=daysOf(p), reg=NOW-d*DAY, org=CATS[p.c].o, at=f=>reg+Math.round(d*f)*DAY;
@@ -734,6 +776,7 @@ function bindPanel(){
   on('dShare','click',()=>share(p));
   on('dStreetView','click',()=>{if(p)openSVLayer(p.lat,p.lng,p.t);});
   on('dWhatsApp','click',()=>{if(p)shareWhatsApp(p);});
+  on('dPedido','click',()=>{if(p)openPedido(p);});
   on('noteCancel','click',()=>{$('#noteForm').hidden=true});
   on('noteForm','submit',e=>{e.preventDefault();const t=$('#noteTxt').value.trim(),f=$('#noteForm');if(!t){f.classList.add('err');$('#noteTxt').focus();return}
     (S.notes[p.id]=S.notes[p.id]||[]).push({x:t,t:Date.now()});save();renderPanel();toast('Nota publicada.','check')});
