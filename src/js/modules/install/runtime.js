@@ -438,7 +438,7 @@ function modal(html,init,onCancel,helpKey,opts){
   L2.innerHTML=`<div class="scrim" id="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
     <div class="sheet-bar">
       <span class="sheet-hint">${opts.hint||'Janela'}</span>
-      <button type="button" class="iconbtn help-btn" id="modalHelp" aria-label="Ajuda desta janela">?</button>
+      <button type="button" class="help-btn" id="modalHelp" aria-label="Ajuda desta janela">Ajuda</button>
       ${closeBtn}
     </div>
     <div class="modal-body" id="modalBody">${html}</div></div></div>`;
@@ -473,7 +473,7 @@ function openSVLayer(lat,lng,title){
   const url='https://maps.google.com/maps?q=&layer=c&cbll='+lat+','+lng+'&output=embed&hl=pt';
   const el=document.createElement('div');
   el.id='svLayer';el.className='sv-layer';
-  el.setAttribute('role','dialog');el.setAttribute('aria-label','Street View — '+title);
+  el.setAttribute('role','dialog');el.setAttribute('aria-label','Street View: '+title);
   el.innerHTML=`<div class="sv-bar"><span class="sv-title">${icon('ext','sm')}<b>Street View</b> · ${esc(title)}</span><button class="iconbtn sv-close" id="svClose" aria-label="Fechar Street View">${icon('close')}</button></div><div class="sv-wrap"><iframe class="sv-frame" src="${url}" allowfullscreen loading="lazy" title="Street View de ${esc(title)}"></iframe></div>`;
   document.getElementById('layer').appendChild(el);
   el.querySelector('#svClose').addEventListener('click',()=>el.remove());
@@ -558,17 +558,17 @@ function shareWhatsApp(p){
   const n=apoios(p),d=daysOf(p),catName=(CATS[p.c]||{}).n||p.c;
   const link=`https://maps.google.com/?q=${p.lat},${p.lng}`;
   const lines=[
-    '🚨 *Mutirão · Recife*',
+    '*Mutirão · Recife*',
     `Problema em *${p.b}*`,
     '',
-    `📍 *${p.t}*`,
-    `📂 ${catName}`,
-    `⏱ ${d} ${d===1?'dia':'dias'} sem resolução`,
-    n?`👥 ${n} ${n===1?'vizinho apoia':'vizinhos apoiam'}`:'',
+    `*${p.t}*`,
+    `Tipo: ${catName}`,
+    `${d} ${d===1?'dia':'dias'} sem resolução`,
+    n?`${n} ${n===1?'vizinho apoia':'vizinhos apoiam'}`:'',
     '',
-    `🗺 ${link}`,
+    `Local aproximado: ${link}`,
     '',
-    '_Reporte feito pelo app Mutirão — ninguém cobra sozinho._'
+    '_Enviado pelo Mutirão. Ninguém cobra sozinho._'
   ].filter(l=>l!==null);
   window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
 }
@@ -1087,7 +1087,7 @@ btnMore.addEventListener('click',e=>{
   e.stopPropagation();if(!menu.hidden){closeMenu();return}
   menu.innerHTML=`<div class="sheet-bar menu-bar">
       <span class="sheet-hint">Mais ações</span>
-      <button type="button" class="iconbtn help-btn" id="menuHelp" aria-label="Ajuda do menu">?</button>
+      <button type="button" class="help-btn" id="menuHelp" aria-label="Ajuda do menu">Ajuda</button>
       <button type="button" class="iconbtn" id="menuClose" aria-label="Fechar menu">${icon('close')}</button>
     </div>
     <button data-m="fit">${icon('expand')}Ver Recife inteiro</button>
@@ -1168,9 +1168,9 @@ const PANICO_TIPO={
   outro:       {n:'Outra emergência',color:'#4B5563'},
 };
 const PANICO_SEV={
-  critico:{n:'Crítico — risco de vida imediato',color:'#DC2626'},
-  alto:   {n:'Alto — risco imediato',color:'#EA580C'},
-  medio:  {n:'Médio — atenção necessária',color:'#D97706'},
+  critico:{n:'Crítico: risco de vida imediato',color:'#DC2626'},
+  alto:   {n:'Alto: risco imediato',color:'#EA580C'},
+  medio:  {n:'Médio: atenção necessária',color:'#D97706'},
 };
 const OBRA_ST={
   em_andamento:   {n:'Em andamento',   color:'#2563EB',ic:'clock'},
@@ -1267,7 +1267,7 @@ function vPanico(){
 function vPanicoAdd(){
   const d=S.draft||{};
   return `<form class="pin-inner" id="panicForm" novalidate>
-    <div class="dhead"><div style="flex:1"><span class="eyebrow" style="color:#DC2626">🚨 Alerta de emergência</span><h2>Registrar ocorrência</h2></div></div>
+    <div class="dhead"><div style="flex:1"><span class="eyebrow" style="color:#DC2626">Alerta de emergência</span><h2>Registrar ocorrência</h2></div></div>
     <div class="card" style="background:#FEF2F2;border:1.5px solid #FECACA;margin-bottom:12px">
       ${icon('alert','sm')}<p style="margin:0;font-size:.8rem;color:#991B1B;display:inline"><b>Em risco de vida?</b> Ligue agora: Bombeiros 193 · SAMU 192 · Defesa Civil 199</p>
     </div>
@@ -1297,7 +1297,7 @@ function vPanicoDetalhe(){
   const col=(PANICO_SEV[p.sev]||PANICO_SEV.critico).color;
   const isMine=p.criadoPor===(S.user&&S.user.name);
   const isLider=S.user&&S.user.role==='lider';
-  const stLabel={acontecendo:'⚡ Acontecendo',nao_verificado:'⚠ Não verificado',resolvido:'✓ Resolvido'};
+  const stLabel={acontecendo:'Acontecendo',nao_verificado:'Não verificado',resolvido:'Resolvido'};
   return `<div class="pin-inner">
     <div class="dhead">
       <div style="flex:1;display:grid;gap:6px">
@@ -1441,7 +1441,7 @@ function vLider(){
     <div class="dhead"><div style="flex:1"><span class="eyebrow">Painel do Líder</span><h2>${icon('users','sm')} ${esc(bairro)}</h2></div></div>
     ${panicosLocal.length>0?`<div class="card" style="background:#FEF2F2;border:1.5px solid #FECACA;margin-bottom:12px">
       ${icon('alert','sm')}<b style="display:inline;color:#991B1B"> ${panicosLocal.length} alerta${panicosLocal.length>1?'s':''} ativo${panicosLocal.length>1?'s':''} em ${esc(bairro)}</b>
-      <div style="margin-top:8px">${panicosLocal.map(p=>`<div class="sub2" style="margin-top:4px">${icon('alert','sm')} ${esc(p.t)} — ${timeAgo(p.created)}</div>`).join('')}</div>
+      <div style="margin-top:8px">${panicosLocal.map(p=>`<div class="sub2" style="margin-top:4px">${icon('alert','sm')} ${esc(p.t)} · ${timeAgo(p.created)}</div>`).join('')}</div>
     </div>`:``}
     <h3 class="sec" style="margin-top:4px">Mensagens dos moradores (${msgs.length})</h3>
     ${msgs.length===0?`<p class="empty-state">Nenhuma mensagem recebida.</p>`:''}

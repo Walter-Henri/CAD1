@@ -89,7 +89,7 @@ mutirao/
 - **Fase 1:** pânico, obras, alertas, mensagens ao líder, painel do líder  
 - **Conta** local (nome, bairro, tema)  
 - **Toasts** com auto-dismiss (token de geração + fallback `prefers-reduced-motion`)  
-- **Ajuda contextual (`?`)** e barra Voltar / Fechar  
+- **Ajuda contextual (botão Ajuda)** e barra Voltar / Fechar  
 - **Boas-vindas em 3 passos** (marque, apoie, vote)  
 - **Temas:** claro = padrão; escuro sob demanda (`mutirao.theme`)  
 - **Responsivo:** desktop painel ~560px; mobile com `mobile-lock.css` (Leaflet isento de `max-width`)

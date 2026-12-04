@@ -234,7 +234,7 @@ export function createHelp(deps) {
       title: 'Esta janela',
       lead: 'Uma janela por cima do mapa. O que você fizer aqui só vale ao confirmar.',
       items: [
-        ['?', 'Explica a janela que está aberta.'],
+        ['Ajuda', 'Explica a janela que está aberta.'],
         ['X', 'Fecha sem aplicar, quando o botão principal ainda não foi usado.']
       ],
       steps: 'Leia o título, preencha se precisar e use o botão colorido para confirmar.'
@@ -244,7 +244,7 @@ export function createHelp(deps) {
   function sheetBar(view) {
     const home = view === 'mapa';
     const back = `<button type="button" class="btn ghost sheet-back" id="navBack">${icon('arrow', 'sm')} Voltar</button>`;
-    const help = `<button type="button" class="iconbtn help-btn" id="navHelp" aria-label="Ajuda desta tela" title="Ajuda">?</button>`;
+    const help = `<button type="button" class="help-btn" id="navHelp" aria-label="Ajuda desta tela">Ajuda</button>`;
     const close = `<button type="button" class="iconbtn" id="navClose" aria-label="Fechar e voltar ao mapa">${icon('close')}</button>`;
     return `<div class="sheet-bar">${home ? '<span class="sheet-hint">Toque num ponto para abrir a ficha.</span>' : back}${help}${home ? '' : close}</div>`;
   }
