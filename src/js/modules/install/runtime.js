@@ -8,10 +8,9 @@ export function installRuntime(app) {
 
   let tileBase = null;
 
-/* Módulos fora do pitch final: pânico, obras, mensagens, painel do líder, mapa de calor,
-   tema escuro e Street View. O código continua aqui; troque para true para reativar. */
-const EXTRAS=false;
-if(!EXTRAS)document.documentElement.dataset.theme='light';
+/* Módulos extras (pânico, obras, mensagens, painel do líder, mapa de calor, tema escuro e
+   Street View). Ligados por decisão do grupo. Troque para false para esconder todos. */
+const EXTRAS=true;
 
 /* ---------- estado ---------- */
 const KEY='mutirao.v1';
@@ -590,7 +589,7 @@ function vMapa(){
     <div class="stats"><div><b>${all().length}</b><span>pontos</span></div><div><b>${tot}</b><span>apoios</span></div><div><b>${sem}</b><span>esperando solução</span></div></div>
     <div class="nav-hint-card">
       <b>Menu principal (sempre à mão)</b>
-      <p class="sub2">No celular: barra de baixo com Mapa, Ranking, Votação, Alertas e Conta. No computador: menu no topo. No mapa: botão amarelo para adicionar ponto e Mais ações no canto.</p>
+      <p class="sub2">No celular: barra de baixo com Mapa, Ranking, Votação, Alertas e Conta. No computador: menu no topo. No mapa: botões amarelo e vermelho no canto.</p>
       <div class="row">
         <button type="button" class="btn sec" data-go="ranking">${icon('rank','sm')}Ranking</button>
         <button type="button" class="btn sec" data-go="votacao">${icon('vote','sm')}Votação</button>
@@ -698,7 +697,7 @@ function vLogin(){
     ${c?`<div class="field" id="fName"><label for="lgName">Como quer ser chamado(a)</label><input class="input" id="lgName" autocomplete="nickname" placeholder="Ex.: Marluce"><span class="hint">Aparece só para você. No mapa ninguém vê seu nome.</span><span class="ferr">${icon('alert','sm')}Digite um nome.</span></div>`:''}
     <div class="field" id="fUser"><label for="lgUser">Login</label><input class="input" id="lgUser" autocomplete="username" placeholder="E-mail ou celular"><span class="ferr">${icon('alert','sm')}Digite seu e-mail ou celular.</span></div>
     <div class="field" id="fPass"><label for="lgPass">Senha</label><input class="input" id="lgPass" type="password" autocomplete="${c?'new-password':'current-password'}"><span class="ferr">${icon('alert','sm')}A senha precisa ter pelo menos 4 caracteres.</span></div>
-    <div class="field" id="fBairro"><label for="lgBairro">Seu bairro</label><select class="select" id="lgBairro"><option value="">Escolha o bairro</option>${(BAIRROS.features||[]).map(f=>f.properties.n).sort((a,b)=>a.localeCompare(b,'pt')).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select><span class="hint">Usado para mostrar os problemas da sua região.</span><span class="ferr">${icon('alert','sm')}Escolha o bairro onde você mora.</span></div>
+    <div class="field" id="fBairro"><label for="lgBairro">Seu bairro</label><select class="select" id="lgBairro"><option value="">Escolha o bairro</option>${(BAIRROS.features||[]).map(f=>f.properties.n).sort((a,b)=>a.localeCompare(b,'pt')).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select><span class="hint">As mensagens e o painel do líder usam este bairro.</span><span class="ferr">${icon('alert','sm')}Escolha o bairro onde você mora.</span></div>
     <button class="btn pri full">${c?'Criar conta':'Entrar'}</button>
     <button type="button" class="btn ghost" id="lgToggle">${c?'Já tenho conta. Entrar':'Ainda não tem conta? Criar conta'}</button>
     <div class="note">${icon('lock')}<span>Protótipo: qualquer e-mail ou celular com senha de 4 ou mais caracteres funciona. Nada sai do seu navegador.</span></div>

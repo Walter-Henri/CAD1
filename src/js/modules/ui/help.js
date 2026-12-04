@@ -10,7 +10,8 @@ export function createHelp(deps) {
       items: [
         ['Lista ao lado (ou embaixo no celular)', 'Mostra os pontos desta parte do mapa. Toque num item para abrir a ficha.'],
         ['Adicionar ponto', 'Marca um problema novo. No mapa, o ponto aparece em local aproximado e sem o seu nome.'],
-        ['Mais ações', 'Riscos oficiais, filtros e legenda.'],
+        ['PÂNICO', 'Para um perigo acontecendo agora, como alagamento ou deslizamento.'],
+        ['Mais ações', 'Mapa de calor, riscos oficiais, filtros e legenda.'],
         ['Busca', 'Digite o nome do bairro ou do problema.']
       ],
       steps: 'Toque num pino colorido no mapa. A ficha abre com fotos, apoios e o que já aconteceu. Para sair, use Voltar ou o X.'
@@ -22,8 +23,9 @@ export function createHelp(deps) {
         ['Apoiar', 'Diz que você também vê esse problema. Pode retirar o apoio depois.'],
         ['Enviar foto', 'Mostra como o lugar está. Só entra quem tem conta.'],
         ['Adicionar nota', 'Um recado curto dos moradores.'],
-        ['Compartilhar e WhatsApp', 'Chama os vizinhos para apoiar.'],
+        ['Compartilhar e WhatsApp', 'Manda o ponto para outra pessoa.'],
         ['Gerar pedido', 'Monta o texto que a associação manda ao órgão responsável e ao vereador.'],
+        ['Street View', 'Abre a foto da rua, quando existir.']
       ],
       steps: 'Leia a ficha de cima para baixo. Se não couber, role a janela. Voltar ou X fecham e mostram o mapa.'
     },
@@ -49,8 +51,9 @@ export function createHelp(deps) {
       title: 'Sua conta',
       lead: 'Seu nome, seu bairro e o que você já fez no Mutirão.',
       items: [
-        ['Bairro', 'O bairro onde você mora.'],
-        ['Seus pontos', 'Os problemas que você marcou.'],
+        ['Bairro', 'As mensagens ao líder usam este bairro. Dá para trocar.'],
+        ['Mensagens', 'Recados que você enviou ao líder.'],
+        ['Painel do líder', 'Quem organiza o bairro responde por aqui.'],
         ['Sair', 'Apaga a sessão só neste aparelho. Os pontos continuam no mapa.']
       ],
       steps: 'Se ainda não entrou, preencha nome, login, senha e bairro. Nada sai do seu navegador.'
@@ -86,13 +89,13 @@ export function createHelp(deps) {
     },
     alertas: {
       title: 'Alertas',
-      lead: 'Em que pé estão os pontos que você marcou ou apoia.',
+      lead: 'O que precisa de atenção agora: pânico, recado ao líder e um atalho para obras.',
       items: [
-        ['Em perigo agora', 'Telefone da Defesa Civil do Recife, 24h e grátis.'],
-        ['Áreas de risco oficiais', 'Mostra no mapa os pontos de risco da Defesa Civil.'],
-        ['Pontos que você acompanha', 'Cada ponto mostra a situação atual. Toque para abrir a ficha.']
+        ['Pânico', 'Perigos acontecendo neste momento.'],
+        ['Mensagem ao líder', 'Um recado para quem organiza o bairro.'],
+        ['Obras', 'Obras públicas que os moradores estão acompanhando.']
       ],
-      steps: 'Apoie um ponto no mapa para acompanhar aqui.'
+      steps: 'Escolha um cartão. Se você for líder do bairro, esta aba abre o seu painel.'
     },
     panico: {
       title: 'Ocorrências de pânico',
@@ -174,6 +177,7 @@ export function createHelp(deps) {
       lead: 'Ajustes do mapa que não cabem nos botões principais.',
       items: [
         ['Ver Recife inteiro', 'Afasta o mapa até a cidade toda.'],
+        ['Mapa de calor', 'Pinta os bairros conforme a quantidade de problemas.'],
         ['Riscos oficiais', 'Pontos da Defesa Civil. Não são os pontos dos moradores.'],
         ['Filtrar pontos', 'Escolhe tipos e situações que continuam no mapa.'],
         ['Destacar morros', 'Marca bairros com encosta.'],

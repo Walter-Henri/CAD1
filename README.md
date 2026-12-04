@@ -39,7 +39,7 @@ localStorage.clear(); location.reload()
 | Fotos dos pontos de exemplo | `src/img/` |
 | Estilos das telas do pitch | `src/css/features/pitch.css` |
 
-Pânico, obras, mensagens, painel do líder, mapa de calor, tema escuro e Street View estão desligados. O código continua em `runtime.js`: troque `EXTRAS` para `true` para reativar.
+Pânico, obras, mensagens, painel do líder, mapa de calor, tema escuro e Street View ficam ligados pela chave `EXTRAS` em `runtime.js`. Para esconder todos, troque para `false`.
 
 ## Créditos das fotos
 

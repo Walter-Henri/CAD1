@@ -15,6 +15,7 @@ Histórico funcional do produto. O `package.json` permanece em `1.0.0`; as vers�
 - Fotos reais com crédito nos pontos p1 (Diario de Pernambuco) e p2 (Marco Zero Conteúdo), em `src/img/`.
 
 ### Changed
+- Pânico, obras, mensagens, painel do líder, mapa de calor, tema escuro e Street View continuam ativos (chave `EXTRAS` em `runtime.js`).
 - Linha do tempo segue o caminho do slide 7: votação, associação cobra, vistoria, paliativo ou obra.
 - Ponto publicado em local aproximado (coordenada com 3 casas decimais).
 - Aba Alertas mostra telefone da Defesa Civil, riscos oficiais e os pontos que a pessoa acompanha.
@@ -23,7 +24,6 @@ Histórico funcional do produto. O `package.json` permanece em `1.0.0`; as vers�
 
 ### Removed
 - Ilustrações SVG que faziam papel de foto e notas de moradores sorteadas.
-- Escondidos com `EXTRAS=false` (código mantido): pânico, obras, mensagens, painel do líder, mapa de calor, tema escuro e Street View.
 - Guias e relatórios gerados por IA em `DOCUMENTATION/` e `DOCUMENTACAO_INFRAESTRUTURA.md`.
 
 ---
