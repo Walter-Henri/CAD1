@@ -1,125 +1,53 @@
 # Mutirão · Recife
 
-Mapa colaborativo em que moradores marcam problemas do bairro (barreiras, alagamentos, buracos, esgoto, lixo, obras paradas). Ver é livre; marcar, apoiar e votar exige conta local. A associação usa o ranking e a votação do mês para priorizar o que levar ao vereador.
+**Ninguém cobra sozinho.** Mapa colaborativo em que moradores do Recife marcam problemas do bairro (barreira, alagamento, buraco, esgoto, lixo, obra parada), apoiam o que os vizinhos marcaram e votam no que a associação de moradores deve cobrar primeiro.
 
-**Versão funcional documentada: 1.11.2** (novembro/2026)  
-`package.json` permanece em `1.0.0` (versão de pacote npm); o histórico de produto está em [`DOCUMENTATION/DEVELOPMENT/CHANGELOG.md`](DOCUMENTATION/DEVELOPMENT/CHANGELOG.md).
+Projeto do coletivo soluCINona na disciplina Concepção de Artefatos Digitais (CIn-UFPE). É um protótipo: não é um site da prefeitura e os dados ficam só no navegador.
 
----
+## O caminho de um problema
 
-## Stack
+1. Um morador marca o problema no mapa. O nome não aparece e o local fica aproximado.
+2. Os vizinhos apoiam. Os 3 mais apoiados de cada região entram na votação do mês.
+3. A associação gera o pedido no app e abre no órgão responsável (Defesa Civil, Emlurb, Compesa ou Conecta Recife), leva ao vereador e registra o protocolo.
+4. Vistoria. Se vier só paliativo, o ponto continua no ranking e volta para a votação.
+5. Obra. O ponto só fica resolvido quando os moradores confirmam.
 
-| Camada | Tecnologia |
-|--------|------------|
-| UI | HTML + CSS + JavaScript (sem framework, sem bundler) |
-| Mapa | Leaflet 1.9.4 + MarkerCluster 1.5.3 (CDN) |
-| Tiles | OpenStreetMap |
-| Geocode | Nominatim OSM (debounce; sem API key) |
-| Persistência | `localStorage` (estado do protótipo) |
-| Entrada JS | ES modules: `src/js/modules/main.js` → `createApp` → `installRuntime` |
-| Namespace legado | `window.Mutirao` (util, toast, help) |
+## Rodar no computador
 
-Não há backend de aplicação. Tudo roda no navegador.
-
----
-
-## Estrutura do repositório
-
-```
-mutirao/
-├── index.html                      # Shell HTML, SVG sprite, scripts
-├── src/
-│   ├── css/
-│   │   ├── app.css                 # @import (ordem = cascata)
-│   │   ├── tokens/design-tokens.css # Temas claro (padrão) e escuro
-│   │   ├── base/{reset,animations}.css
-│   │   ├── layout/{shell,responsive-fix,mobile-lock}.css
-│   │   ├── components/{ui,overlays,pickbar}.css
-│   │   ├── map/{chrome,markers,layers}.css
-│   │   ├── features/fase1.css
-│   │   └── vendor.css              # Leaflet (carregado no index)
-│   └── js/
-│       ├── modules/
-│       │   ├── main.js             # boot ES module
-│       │   ├── createApp.js
-│       │   ├── install/{runtime,dom,constants}.js
-│       │   ├── ui/{help,toast}.js
-│       │   └── lib/{dom,constants}.js
-│       ├── core/{util,constants,toast}.js   # namespace Mutirao (scripts clássicos)
-│       ├── services/{geocode,gps,share}.js
-│       ├── views/*.js              # registro de telas
-│       ├── data/{bairros,vizinhos,seed,riscos,env}.js
-│       ├── app.js                  # legado (aponta para modules/)
-│       └── STRUCTURE.md
-├── scripts/inject-env.mjs
-├── DOCUMENTATION/                  # ver índice abaixo
-├── DOCUMENTACAO_INFRAESTRUTURA.md
-├── package.json
-├── vercel.json
-└── .env.example
-```
-
----
-
-## Documentação (índice)
-
-| Documento | Conteúdo |
-|-----------|----------|
-| [DOCUMENTATION/AI_CONTEXT_GUIDE.md](DOCUMENTATION/AI_CONTEXT_GUIDE.md) | Contexto para agentes e onboarding técnico |
-| [DOCUMENTATION/AI_GUIDELINES.md](DOCUMENTATION/AI_GUIDELINES.md) | Regras ao editar o código com IA |
-| [DOCUMENTATION/ARCHITECTURE/SYSTEM_OVERVIEW.md](DOCUMENTATION/ARCHITECTURE/SYSTEM_OVERVIEW.md) | Visão de sistema |
-| [DOCUMENTATION/ARCHITECTURE/DIAGRAMS.md](DOCUMENTATION/ARCHITECTURE/DIAGRAMS.md) | Diagramas (C4, sequência, navegação, dados) |
-| [DOCUMENTATION/ARCHITECTURE/DATA_AND_FLOWS.md](DOCUMENTATION/ARCHITECTURE/DATA_AND_FLOWS.md) | Modelo de dados e fluxos |
-| [DOCUMENTATION/DESIGN_SYSTEM.md](DOCUMENTATION/DESIGN_SYSTEM.md) | Tokens, temas claro/escuro, componentes |
-| [DOCUMENTATION/DEVELOPMENT/CHANGELOG.md](DOCUMENTATION/DEVELOPMENT/CHANGELOG.md) | Histórico de versões |
-| [DOCUMENTATION/DEVELOPMENT/RESPONSIVE.md](DOCUMENTATION/DEVELOPMENT/RESPONSIVE.md) | Breakpoints e mobile-lock |
-| [DOCUMENTATION/FASE1.md](DOCUMENTATION/FASE1.md) | Pânico, obras, mensagens, líder |
-| [DOCUMENTATION/BUGFIXES/BUGFIX_REPORT.md](DOCUMENTATION/BUGFIXES/BUGFIX_REPORT.md) | Bugs corrigidos |
-| [DOCUMENTATION/TESTING/UIUX_AUDIT_REPORT.md](DOCUMENTATION/TESTING/UIUX_AUDIT_REPORT.md) | Auditoria UI/UX |
-| [DOCUMENTATION/TESTING/TEST_EXECUTION_REPORT.md](DOCUMENTATION/TESTING/TEST_EXECUTION_REPORT.md) | Testes manuais |
-| [DOCUMENTACAO_INFRAESTRUTURA.md](DOCUMENTACAO_INFRAESTRUTURA.md) | Infra, deploy, env |
-
----
-
-## Funcionalidades (1.11.2)
-
-- **Mapa:** máscara regional, bairros, vizinhos, clusters, filtros, legenda, mapa de calor, riscos oficiais  
-- **Pontos:** adicionar (pick → formulário → sucesso), apoiar, fotos, notas, Street View, WhatsApp  
-- **Ranking e votação do mês** (com atalho de voto a partir do ranking)  
-- **Fase 1:** pânico, obras, alertas, mensagens ao líder, painel do líder  
-- **Conta** local (nome, bairro, tema)  
-- **Toasts** com auto-dismiss (token de geração + fallback `prefers-reduced-motion`)  
-- **Ajuda contextual (botão Ajuda)** e barra Voltar / Fechar  
-- **Boas-vindas em 3 passos** (marque, apoie, vote)  
-- **Temas:** claro = padrão; escuro sob demanda (`mutirao.theme`)  
-- **Responsivo:** desktop painel ~560px; mobile com `mobile-lock.css` (Leaflet isento de `max-width`)
-
----
-
-## Rodar localmente
+Precisa de [Node.js](https://nodejs.org) 18 ou mais novo e internet (mapa e Leaflet vêm de CDN).
 
 ```bash
-npm run dev       # inject-env + serve
-# ou
-npx serve .
-# ou
-python3 -m http.server 8080
+npm run dev
 ```
 
-Abra a URL do servidor. Preferível origem `http` (geolocalização e tiles).
+Abra o endereço que aparece no terminal (normalmente http://localhost:3000). Não abra o `index.html` com dois cliques: os módulos JS só funcionam por um servidor.
 
----
+Para começar do zero (apagar conta, apoios e votos de teste), no console do navegador:
 
-## Persistência (`localStorage`)
+```js
+localStorage.clear(); location.reload()
+```
 
-| Chave | Uso |
-|-------|-----|
-| `mutirao.v1` | Estado principal (user, pontos, votos, filtros, panics, obras, msgs…) |
-| `mutirao.theme` | `light` \| `dark` |
-| `mutirao.onboarded` | `1` se o usuário pediu para não ver boas-vindas de novo |
+## Onde fica cada coisa
 
----
+| O quê | Arquivo |
+|---|---|
+| Telas, ficha do ponto, linha do tempo, pedido, protocolo, boas-vindas | `src/js/modules/install/runtime.js` |
+| Tipos de problema e situações | `src/js/modules/lib/constants.js` |
+| Textos da Ajuda | `src/js/modules/ui/help.js` |
+| Pontos de exemplo | `src/js/data/seed.js` |
+| Fotos dos pontos de exemplo | `src/img/` |
+| Estilos das telas do pitch | `src/css/features/pitch.css` |
 
-## Identidade
+Pânico, obras, mensagens, painel do líder, mapa de calor, tema escuro e Street View estão desligados. O código continua em `runtime.js`: troque `EXTRAS` para `true` para reativar.
 
-Feito pela comunidade. **Não é um site da prefeitura.** Protótipo para associação de moradores e cidadania digital no Recife.
+## Créditos das fotos
+
+- Barreira com lona: Diario de Pernambuco.
+- Lona rasgada na encosta: Marco Zero Conteúdo.
+
+## Mais documentação
+
+- [Visão geral](DOCUMENTATION/ARCHITECTURE/SYSTEM_OVERVIEW.md), [dados e fluxos](DOCUMENTATION/ARCHITECTURE/DATA_AND_FLOWS.md) e [diagramas](DOCUMENTATION/ARCHITECTURE/DIAGRAMS.md)
+- [Design system](DOCUMENTATION/DESIGN_SYSTEM.md) e [responsividade](DOCUMENTATION/DEVELOPMENT/RESPONSIVE.md)
+- [Histórico de versões](DOCUMENTATION/DEVELOPMENT/CHANGELOG.md)

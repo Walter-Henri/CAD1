@@ -4,6 +4,30 @@ Histórico funcional do produto. O `package.json` permanece em `1.0.0`; as vers�
 
 ---
 
+## [1.12.0] · Fiel ao pitch final (E10) · 2026-12
+
+### Added
+- Ficha do ponto: card "Para onde vai" com os 4 passos do pitch e o canal oficial de cada tipo de problema (Defesa Civil 0800 081 3400 e 3036-4873, Emlurb 156, Compesa 0800 081 0195, Conecta Recife).
+- Botão "Gerar pedido": texto pronto para a associação mandar ao órgão e ao vereador (copiar ou WhatsApp).
+- Registro do protocolo do pedido (número e data), com "sem resposta há N dias".
+- Status "Vistoria feita".
+- Boas-vindas em 3 passos: marque, apoie, vote.
+- Fotos reais com crédito nos pontos p1 (Diario de Pernambuco) e p2 (Marco Zero Conteúdo), em `src/img/`.
+
+### Changed
+- Linha do tempo segue o caminho do slide 7: votação, associação cobra, vistoria, paliativo ou obra.
+- Ponto publicado em local aproximado (coordenada com 3 casas decimais).
+- Aba Alertas mostra telefone da Defesa Civil, riscos oficiais e os pontos que a pessoa acompanha.
+- Botão "?" virou "Ajuda". Textos sem emojis e sem travessões.
+- p1 marcado há 14 dias; p10 com status "Vistoria feita".
+
+### Removed
+- Ilustrações SVG que faziam papel de foto e notas de moradores sorteadas.
+- Escondidos com `EXTRAS=false` (código mantido): pânico, obras, mensagens, painel do líder, mapa de calor, tema escuro e Street View.
+- Guias e relatórios gerados por IA em `DOCUMENTATION/` e `DOCUMENTACAO_INFRAESTRUTURA.md`.
+
+---
+
 ## [1.11.2] — Onboarding em duas etapas — 2026-11-14
 
 ### Changed
