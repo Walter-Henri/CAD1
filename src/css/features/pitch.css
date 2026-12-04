@@ -1,0 +1,25 @@
+/* Telas alinhadas ao pitch final (E10): caminho até a prefeitura, pedido, protocolo e boas-vindas */
+.go-steps{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:15px;line-height:1.45}
+.go-steps b{color:var(--primary)}
+.pedido-txt{min-height:220px;font-size:14px;line-height:1.45;white-space:pre-wrap}
+.prot-box{display:grid;gap:4px;padding:12px;border-radius:12px;border:2px solid var(--primary);background:var(--primary-soft)}
+.prot-box .btn{justify-self:start;padding-left:0}
+.ob-dots{display:flex;gap:6px}
+.ob-dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.ob-dots i.on{background:var(--primary)}
+.ob-step{display:flex;align-items:center;gap:12px}
+.ob-step h2{margin:0}
+.ob-step .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#0B0B0F;font-weight:900;font-size:18px;display:grid;place-items:center;border:2px solid #0B0B0F}
+.ob-never{display:flex;align-items:center;gap:10px;font-weight:700;min-height:44px}
+.ob-never input{width:22px;height:22px}
+.ob-dots ~ .row{margin-bottom:10px}
+/* Galeria: foto grande e legenda legível (o crédito da foto aparece aqui) */
+.ph-item{position:relative;width:auto;flex:0 0 min(240px,78%);aspect-ratio:auto;overflow:visible;background:none;border-radius:0}
+.ph-item img{width:100%;height:160px;object-fit:cover;border-radius:12px}
+.ph-item figcaption{position:static;background:none;color:var(--ink-2);padding:0;font-size:12px;font-weight:700;text-align:left;white-space:normal}
+.ph-add{height:160px}
+/* Botão de ajuda com rótulo em vez de "?" (teste de usabilidade: ícones sem rótulo) */
+.help-btn{width:auto;padding:0 14px;font-size:15px;font-weight:800}
+.menu .menu-bar button{width:auto;flex:none;justify-content:center}
+.menu .menu-bar .iconbtn{width:44px;padding:0}
+.menu .menu-bar .help-btn{padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--primary);font-weight:800}

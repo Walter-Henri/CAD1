@@ -14,6 +14,7 @@ const STATUS={
   paliativo:{n:'Paliativo, voltou'},
   associacao:{n:'Com a associação'},
   vereador:{n:'Com o vereador'},
+  vistoria:{n:'Vistoria feita'},
   resolvido:{n:'Resolvido'}
 };
 const RPA={1:'Centro',2:'Norte',3:'Noroeste',4:'Oeste',5:'Sudoeste',6:'Sul'};
@@ -27,6 +28,7 @@ function shape(s,size){
     case 'paliativo': return `<svg ${a}><path d="M8 1.5L15 14.5H1z" fill="#FFD400" stroke="#0B0B0F" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
     case 'associacao': return `<svg ${a}><rect x="2" y="2" width="12" height="12" rx="1.5" style="fill:var(--primary);stroke:var(--surface)" stroke-width="1.6"/></svg>`;
     case 'vereador': return `<svg ${a}><path d="M8 1l7 7-7 7-7-7z" style="fill:var(--primary);stroke:var(--surface)" stroke-width="1.6"/></svg>`;
+    case 'vistoria': return `<svg ${a}><circle cx="8" cy="8" r="5.3" style="fill:var(--surface);stroke:var(--primary)" stroke-width="3.2"/></svg>`;
     default: return `<svg ${a}><circle cx="8" cy="8" r="7" style="fill:var(--ok)"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 }

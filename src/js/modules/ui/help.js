@@ -9,7 +9,7 @@ export function createHelp(deps) {
       lead: 'Aqui você vê os problemas que os moradores marcaram em Recife.',
       items: [
         ['Lista ao lado (ou embaixo no celular)', 'Mostra os pontos desta parte do mapa. Toque num item para abrir a ficha.'],
-        ['Adicionar ponto', 'Marca um problema novo. O mapa pede o lugar exato.'],
+        ['Adicionar ponto', 'Marca um problema novo. No mapa, o ponto aparece em local aproximado e sem o seu nome.'],
         ['PÂNICO', 'Para um perigo acontecendo agora, como alagamento ou deslizamento.'],
         ['Mais ações', 'Mapa de calor, riscos oficiais, filtros e legenda.'],
         ['Busca', 'Digite o nome do bairro ou do problema.']
@@ -24,6 +24,7 @@ export function createHelp(deps) {
         ['Enviar foto', 'Mostra como o lugar está. Só entra quem tem conta.'],
         ['Adicionar nota', 'Um recado curto dos moradores.'],
         ['Compartilhar e WhatsApp', 'Manda o ponto para outra pessoa.'],
+        ['Gerar pedido', 'Monta o texto que a associação manda ao órgão responsável e ao vereador.'],
         ['Street View', 'Abre a foto da rua, quando existir.']
       ],
       steps: 'Leia a ficha de cima para baixo. Se não couber, role a janela. Voltar ou X fecham e mostram o mapa.'
@@ -77,7 +78,7 @@ export function createHelp(deps) {
     },
     pick: {
       title: 'Escolher o lugar',
-      lead: 'O pino amarelo é o lugar do problema. Mova o mapa até ele ficar em cima do ponto certo.',
+      lead: 'O pino amarelo é o lugar do problema. Mova o mapa até ele ficar em cima do ponto certo. Ao publicar, o ponto aparece em local aproximado.',
       items: [
         ['Buscar rua', 'Digite o endereço e escolha na lista.'],
         ['GPS', 'Usa onde você está agora, se o celular permitir.'],
@@ -189,11 +190,30 @@ export function createHelp(deps) {
       lead: 'Esconde do mapa o que você não quer ver agora. Nada é apagado.',
       items: [
         ['Tipo', 'Alagamento, buraco, lixo e os outros.'],
-        ['Situação', 'Sem resposta, paliativo, com a associação, com o vereador ou resolvido.'],
+        ['Situação', 'Sem resposta, paliativo, com a associação, com o vereador, vistoria feita ou resolvido.'],
         ['Mostrar tudo', 'Marca todas as caixas de novo.'],
         ['Aplicar', 'Atualiza o mapa.']
       ],
       steps: 'Deixe marcado só o que interessa e toque em Aplicar.'
+    },
+    pedido: {
+      title: 'Gerar pedido',
+      lead: 'Um texto pronto para a associação cobrar o órgão responsável e o vereador.',
+      items: [
+        ['O texto', 'Junta o problema, o bairro, quantos vizinhos apoiam e o que já aconteceu.'],
+        ['Copiar texto', 'Para colar no app Conecta Recife, num e-mail ou no grupo.'],
+        ['Mandar no WhatsApp', 'Abre o WhatsApp com o texto pronto.']
+      ],
+      steps: 'Mande o pedido pelo canal indicado e guarde o número do protocolo.'
+    },
+    protocolo: {
+      title: 'Protocolo',
+      lead: 'O número que o órgão dá quando a associação abre o pedido.',
+      items: [
+        ['Número', 'Copie do SMS, do app Conecta Recife ou anote na ligação.'],
+        ['Data', 'Dia em que o pedido foi aberto. O Mutirão conta quantos dias ficou sem resposta.']
+      ],
+      steps: 'Salve o protocolo. Ele entra na linha do tempo e no texto do pedido.'
     },
     entrar: {
       title: 'Por que pedir conta',
@@ -218,7 +238,7 @@ export function createHelp(deps) {
       title: 'Esta janela',
       lead: 'Uma janela por cima do mapa. O que você fizer aqui só vale ao confirmar.',
       items: [
-        ['?', 'Explica a janela que está aberta.'],
+        ['Ajuda', 'Explica a janela que está aberta.'],
         ['X', 'Fecha sem aplicar, quando o botão principal ainda não foi usado.']
       ],
       steps: 'Leia o título, preencha se precisar e use o botão colorido para confirmar.'
@@ -228,7 +248,7 @@ export function createHelp(deps) {
   function sheetBar(view) {
     const home = view === 'mapa';
     const back = `<button type="button" class="btn ghost sheet-back" id="navBack">${icon('arrow', 'sm')} Voltar</button>`;
-    const help = `<button type="button" class="iconbtn help-btn" id="navHelp" aria-label="Ajuda desta tela" title="Ajuda">?</button>`;
+    const help = `<button type="button" class="help-btn" id="navHelp" aria-label="Ajuda desta tela">Ajuda</button>`;
     const close = `<button type="button" class="iconbtn" id="navClose" aria-label="Fechar e voltar ao mapa">${icon('close')}</button>`;
     return `<div class="sheet-bar">${home ? '<span class="sheet-hint">Toque num ponto para abrir a ficha.</span>' : back}${help}${home ? '' : close}</div>`;
   }
