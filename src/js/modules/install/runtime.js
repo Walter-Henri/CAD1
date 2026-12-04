@@ -194,52 +194,11 @@ function notesOf(p){
 }
 function photosOf(p){
   const out=[];
-  if(p.seed){const h=hash(p.id),n=1+h%3;for(let k=0;k<n;k++)out.push({svg:illus(p.c,(h>>3)+k),cap:'Foto de morador · exemplo'})}
+  /* Fotos reais com crédito (só nos pontos de exemplo que têm foto). Sem ilustração inventada. */
+  if(p.foto)out.push({img:p.foto,cap:p.fotoCredito||'Foto'});
   (p.photos||[]).forEach(u=>out.push({img:u,cap:'Sua foto'}));
   (S.photos[p.id]||[]).forEach(u=>out.push({img:u,cap:'Sua foto'}));
   return out;
-}
-
-/* ---------- ilustrações (fotos de exemplo) ---------- */
-function illus(c,v){
-  const skies=['#BFD8EC','#CBD2DB','#F3C9A5','#AFCFE8'], sky=skies[v%4];
-  const hs=[['#F2C14E','#E07A5F','#81B29A','#F4F1DE','#9DB4C0'],['#E9D8A6','#94D2BD','#EE9B00','#CA6702','#F7F3E3'],['#F4A261','#2A9D8F','#E9C46A','#F1FAEE','#A8DADC']][v%3];
-  const house=(x,y,w,h,col,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${col}"/><path d="M${x-3} ${y}L${x+w/2} ${y-r}L${x+w+3} ${y}z" fill="#8C4A36"/><rect x="${x+w*.18}" y="${y+h*.25}" width="${w*.22}" height="${h*.22}" fill="#3D5A80"/><rect x="${x+w*.58}" y="${y+h*.45}" width="${w*.22}" height="${h*.55}" fill="#5B4636"/>`;
-  let g=`<rect width="320" height="200" fill="${sky}"/>`;
-  if(c==='barreira'){
-    g+=`<path d="M0 200V70c40-10 70-30 110-26 40 4 70 30 110 50s60 30 100 40v66z" fill="#A0673B"/>`;
-    g+=house(20,40,34,26,hs[0],14)+house(64,30,30,24,hs[1],12)+house(104,36,32,24,hs[3],12);
-    g+=`<path d="M130 70l60 30 20 60-70 10-30-40z" fill="#2B6CB0" opacity=".9"/><path d="M160 90l-8 22 10 14-6 20" stroke="#3A2414" stroke-width="3" fill="none"/>`;
-    g+=`<circle cx="230" cy="178" r="10" fill="#7A5230"/><circle cx="252" cy="184" r="7" fill="#6B4528"/><rect y="186" width="320" height="14" fill="#8E8E8E"/>`;
-  }else if(c==='alag'){
-    g+=house(10,70,60,60,hs[0],18)+house(80,62,54,68,hs[1],18)+house(146,72,60,58,hs[2],18)+house(218,66,56,64,hs[4],18)+house(284,74,40,56,hs[3],14);
-    g+=`<rect y="118" width="320" height="82" fill="#5B7FA6" opacity=".93"/>`;
-    for(let k=0;k<5;k++)g+=`<path d="M${-10+k*15} ${132+k*13}q20-6 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#9FC0E0" stroke-width="2.5" fill="none" opacity=".8"/>`;
-    g+=`<rect x="150" y="150" width="26" height="16" rx="3" fill="#E63946" opacity=".85"/>`;
-  }else if(c==='buraco'){
-    g+=house(0,40,70,70,hs[1],20)+house(250,44,70,66,hs[2],20);
-    g+=`<path d="M70 110h180l70 90H0z" fill="#6E6E6E"/><path d="M158 112v10M160 132v14M162 158v20" stroke="#E9E9E9" stroke-width="4"/>`;
-    g+=`<ellipse cx="190" cy="160" rx="62" ry="22" fill="#2E2A26"/><ellipse cx="192" cy="164" rx="44" ry="13" fill="#5E7E95" opacity=".8"/>`;
-    g+=`<path d="M96 186l10-36h8l10 36z" fill="#F77F00"/><rect x="100" y="164" width="20" height="5" fill="#fff"/>`;
-  }else if(c==='esgoto'){
-    g+=`<rect y="30" width="320" height="110" fill="${hs[3]}"/><rect y="30" width="320" height="110" fill="#000" opacity=".06"/><rect x="40" y="60" width="50" height="40" fill="#3D5A80"/><rect x="200" y="50" width="60" height="90" fill="#5B4636"/>`;
-    g+=`<rect y="140" width="320" height="60" fill="#7A7A7A"/><rect x="0" y="122" width="150" height="16" rx="5" fill="#9AA5AE"/><rect x="146" y="118" width="14" height="24" rx="3" fill="#7D8790"/>`;
-    g+=`<path d="M160 126c20-10 40-6 54 8M160 130c24 0 40 10 50 28M160 132c14 10 20 24 22 40" stroke="#A7C5D9" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-    g+=`<ellipse cx="200" cy="180" rx="90" ry="14" fill="#5D5A3C" opacity=".85"/>`;
-  }else if(c==='lixo'){
-    g+=`<rect y="40" width="320" height="110" fill="${hs[4]}"/><path d="M20 70h80M30 90h50" stroke="#fff" stroke-width="5" opacity=".5"/>`;
-    g+=`<rect y="150" width="320" height="50" fill="#8A8A8A"/>`;
-    const bags=[[90,150,26,'#222'],[124,146,30,'#333'],[160,152,24,'#2B2B2B'],[110,124,22,'#3A3A3A'],[146,122,20,'#1F1F1F'],[196,156,20,'#4A4A4A']];
-    bags.forEach(b=>g+=`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="${b[3]}"/>`);
-    g+=`<circle cx="236" cy="168" r="18" fill="none" stroke="#111" stroke-width="9"/><rect x="60" y="160" width="30" height="20" fill="#C9A66B"/>`;
-  }else{
-    g+=house(220,60,80,70,hs[0],20);
-    g+=`<rect y="130" width="320" height="70" fill="#B9A58B"/>`;
-    for(let r=0;r<5;r++)for(let k=0;k<(5-r);k++)g+=`<rect x="${20+k*30+(r%2)*15}" y="${112-r*14}" width="28" height="12" fill="#B5543A" stroke="#7E3524" stroke-width="1"/>`;
-    g+=`<path d="M0 150l320-20" stroke="#FFD400" stroke-width="10"/><path d="M0 150l320-20" stroke="#0B0B0F" stroke-width="10" stroke-dasharray="14 14"/>`;
-    g+=`<path d="M190 200l40-50 40 50z" fill="#D8C08A"/>`;
-  }
-  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Foto de exemplo: ${esc(CATS[c].n)}">${g}</svg>`;
 }
 
 /* ---------- mapa ---------- */
@@ -662,7 +621,7 @@ function vDetalhe(){
       <p class="sub2">${esc(p.b)} · Região ${RPA[p.r]} · marcado ${d<1?'hoje':'há '+tempo(d)}</p></div></div>
     <div>
       <div class="gallery-hd"><h3 class="sec" style="margin:0">${icon('camera','sm')}Fotos${ph.filter(x=>x.img).length?` <span class="badge-cnt">${ph.filter(x=>x.img).length}</span>`:''}</h3></div>
-      <div class="gallery" aria-label="Fotos dos moradores">${ph.map(x=>`<figure class="ph-item" style="margin:0">${x.svg?`<div class="ph-ex">${x.svg}</div>`:`<img src="${x.img}" alt="Foto de morador" loading="lazy">`}<figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}<button class="ph-add" id="dPhoto2">${icon('camera','lg')}Enviar foto</button></div></div>
+      <div class="gallery" aria-label="Fotos do problema">${ph.map(x=>`<figure class="ph-item" style="margin:0"><img src="${x.img}" alt="Foto do problema: ${esc(p.t)}" loading="lazy"><figcaption>${esc(x.cap)}</figcaption></figure>`).join('')}<button class="ph-add" id="dPhoto2">${icon('camera','lg')}Enviar foto</button></div></div>
     <div class="support"><span class="num">${n}</span><b>${n===1?'vizinho apoia':'vizinhos apoiam'}</b>
       <span class="sub2">${p.s==='resolvido'?'Resolvido':pos?`${pos}º no ranking do Recife`:''}${mine?' · você marcou este ponto':''}</span></div>
     ${p.s==='resolvido'?'':(mine?`<button class="btn done full" disabled>${icon('check')}Você marcou este ponto</button>`:
