@@ -161,7 +161,8 @@ h3.sec{font-size:17px;font-weight:900}
 }
 .onboard-choice{display:grid;gap:10px}
 .tl li.tl-has-ic::before{display:none}
-.tl li.tl-has-ic .tl-ic{position:absolute;left:-26px;top:2px;width:20px;height:20px;display:grid;place-items:center;background:var(--surface);border-radius:6px;color:var(--primary)}
+.tl li.tl-has-ic .tl-ic{position:absolute;left:-26px;top:2px;width:20px;height:20px;display:grid;place-items:center;background:var(--surface);border-radius:6px;color:var(--err)}
+.tl li.now.tl-has-ic .tl-ic{color:var(--primary)}
 .tl li.ok.tl-has-ic .tl-ic{color:var(--ok)}
 .tl li.bad.tl-has-ic .tl-ic{color:var(--warn)}
 .iconbtn, .help-btn{
