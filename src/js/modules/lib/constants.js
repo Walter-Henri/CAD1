@@ -25,10 +25,10 @@ function shape(s,size){
   const a=`width="${size}" height="${size}" viewBox="0 0 16 16" class="shape" aria-hidden="true"`;
   switch(s){
     case 'sem': return `<svg ${a}><circle cx="8" cy="8" r="6.5" style="fill:var(--err);stroke:var(--surface)" stroke-width="1.6"/></svg>`;
-    case 'paliativo': return `<svg ${a}><path d="M8 1.5L15 14.5H1z" fill="#FFD400" stroke="#0B0B0F" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-    case 'associacao': return `<svg ${a}><rect x="2" y="2" width="12" height="12" rx="1.5" style="fill:var(--primary);stroke:var(--surface)" stroke-width="1.6"/></svg>`;
-    case 'vereador': return `<svg ${a}><path d="M8 1l7 7-7 7-7-7z" style="fill:var(--primary);stroke:var(--surface)" stroke-width="1.6"/></svg>`;
-    case 'vistoria': return `<svg ${a}><circle cx="8" cy="8" r="5.3" style="fill:var(--surface);stroke:var(--primary)" stroke-width="3.2"/></svg>`;
+    case 'paliativo': return `<svg ${a}><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13.5 2.5v2.6h-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    case 'associacao': return `<svg ${a}><circle cx="6" cy="5.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 13.5c.4-2.4 2-3.6 4-3.6s3.6 1.2 4 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="11.5" cy="6.2" r="1.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 10.2c1.6.2 2.8 1.3 3.2 3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+    case 'vereador': return `<svg ${a}><path d="M2.5 6.5L8 3l5.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 6.5v5.5M8 6.5v5.5M12 6.5v5.5M2.5 13h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    case 'vistoria': return `<svg ${a}><circle cx="7" cy="7" r="4.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.2 10.2L14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
     default: return `<svg ${a}><circle cx="8" cy="8" r="7" style="fill:var(--ok)"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
 }
