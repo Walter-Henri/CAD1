@@ -635,7 +635,7 @@ function vDetalhe(){
       <div class="row"><button type="button" class="btn ghost" id="noteCancel">Cancelar</button><button class="btn pri">Publicar nota</button></div></form>
     ${p.ref?`<p class="sub2">${icon('pin','sm')} Referência: ${esc(p.ref)} (visível só para a associação)</p>`:''}
     <section style="display:grid;gap:12px"><h3 class="sec">O que já aconteceu</h3>
-      <ol class="tl">${tl.map(e=>`<li class="${e.c||''}"><time>${e.c==='now'||e.c==='bad'&&e.t===NOW?'agora':fmt(e.t)}</time>${esc(e.x)}</li>`).join('')}</ol></section>
+      <ol class="tl">${tl.map(e=>{const sk=e.c==='ok'?'resolvido':e.c==='bad'?'paliativo':e.c==='now'?'vereador':'sem';return `<li class="${e.c||''} tl-has-ic"><span class="tl-ic">${shape(sk,15)}</span><time>${e.c==='now'||e.c==='bad'&&e.t===NOW?'agora':fmt(e.t)}</time>${esc(e.x)}</li>`;}).join('')}</ol></section>
     ${paraOndeVai(p)}
     <section style="display:grid;gap:10px"><h3 class="sec">Notas dos moradores (${nt.length})</h3>
       <div class="notes">${nt.map(x=>`<div class="nt"><small>${esc(x.who)} · ${x.t>=NOW-DAY?'hoje':'há '+tempo(Math.round((NOW-x.t)/DAY))}</small>${esc(x.x)}</div>`).join('')||'<p class="sub2">Ninguém escreveu ainda.</p>'}</div></section>
