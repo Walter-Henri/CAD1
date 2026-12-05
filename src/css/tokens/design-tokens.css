@@ -13,9 +13,9 @@
   --font:'Nunito',ui-rounded,'Segoe UI',system-ui,-apple-system,sans-serif;
 
   /* Fundos e superfícies (60% Principal) */
-  --bg:#F4F6FB;
+  --bg:#F5F7FB;
   --surface:#FFFFFF;
-  --surface-2:#EEF2F8;
+  --surface-2:#EDF1F8;
   --ink:#0F172A;
   --ink-2:#475569;
 
@@ -25,13 +25,13 @@
 
   /* Primária — 30% Secundária (azul Mutirão) */
   --primary:#1E3A8A;
-  --primary-press:#162D6E;
+  --primary-press:#172E6E;
   --on-primary:#FFFFFF;
-  --primary-soft:#E6EEFA;
+  --primary-soft:#E5EDFA;
 
-  /* Destaque — 10% Impacto (amarelo refinado) */
-  --accent:#F5C400;
-  --accent-press:#E0B200;
+  /* Destaque — 10% Impacto (amarelo ouro refinado) */
+  --accent:#F4C400;
+  --accent-press:#DEB100;
   --on-accent:#0F172A;
 
   /* Feedback */
@@ -59,25 +59,27 @@
 :root[data-theme="dark"]{
   --font:'Nunito',ui-rounded,'Segoe UI',system-ui,-apple-system,sans-serif;
 
-  --bg:#0A0F1C;
-  --surface:#141C2E;
-  --surface-2:#1C2740;
-  --ink:#F5F7FC;
-  --ink-2:#B8C2D6;
+  /* Fundos e superfícies (60% Principal) */
+  --bg:#0B1120;
+  --surface:#131C31;
+  --surface-2:#1B2742;
+  --ink:#F8FAFC;
+  --ink-2:#94A3B8;
 
-  --line:#8B97B0;
-  --line-soft:#2A3550;
+  /* Bordas */
+  --line:#475569;
+  --line-soft:#26334D;
 
-  /* Azul legível em fundo escuro (não perde a identidade) */
-  --primary:#8FB0FF;
-  --primary-press:#B4C9FF;
-  --on-primary:#0A1224;
-  --primary-soft:#1A2748;
+  /* Primária — 30% Secundária (azul Mutirão luminoso) */
+  --primary:#7AA2F7;
+  --primary-press:#93B4FA;
+  --on-primary:#0B1120;
+  --primary-soft:#1A2847;
 
-  /* Amarelo de destaque um pouco menos saturado no escuro (conforto) */
-  --accent:#F5D000;
-  --accent-press:#FFE566;
-  --on-accent:#0B0B0F;
+  /* Destaque — 10% Impacto (amarelo ouro confortável) */
+  --accent:#F5C400;
+  --accent-press:#FFD633;
+  --on-accent:#0B1120;
 
   --ok:#6BCF8E;
   --ok-bg:#123024;
