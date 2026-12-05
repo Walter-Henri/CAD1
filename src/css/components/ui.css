@@ -144,14 +144,22 @@ h3.sec{font-size:17px;font-weight:900}
 }
 .nav-hint-card b{font-size:16px}
 .nav-hint-card .row{margin-top:4px}
-.onboard-steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.onboard-hero{display:grid;gap:6px}
+.onboard-badge{display:inline-block;width:fit-content;padding:4px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:700}
+.onboard-steps{display:grid;gap:10px;margin:2px 0;padding:0;list-style:none}
 .onboard-steps li{
-  display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;
+  display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;
+  padding:12px;border-radius:12px;background:var(--surface-2);
+  font-size:14px;line-height:1.4;color:var(--ink);
 }
+.onboard-steps li>div{display:grid;gap:2px}
+.onboard-steps li b{font-size:14px;font-weight:700;color:var(--ink)}
+.onboard-steps li span:not(.n){font-size:13px;color:var(--ink-2)}
 .onboard-steps .n{
-  width:36px;height:36px;border-radius:50%;background:var(--accent);color:#0B0B0F;
-  font-weight:900;display:grid;place-items:center;border:2px solid #0B0B0F;
+  width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--on-accent);
+  font-weight:700;font-size:13px;display:grid;place-items:center;border:1px solid rgba(15,23,42,.14);
 }
+.onboard-choice{display:grid;gap:10px}
 .iconbtn, .help-btn{
   min-width:44px;min-height:44px;
 }

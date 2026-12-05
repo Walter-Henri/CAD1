@@ -1,5 +1,9 @@
 /* Design tokens — Mutirão · Recife
  * Único lugar para identidade visual (cores, tipografia, raios, sombra).
+ * Regra 60-30-10:
+ *   60% Principal (fundos/grandes superfícies): --bg (#F4F6FB / #0A0F1C)
+ *   30% Secundária (cards, menus, painéis): --surface, --surface-2, --primary (#1E3A8A / #8FB0FF)
+ *   10% Impacto (CTAs, destaques, pin): --accent (#F5C400 / #F5D000) com --on-accent (#0F172A)
  * Tema padrão: CLARO (:root e data-theme="light").
  * Tema escuro: somente data-theme="dark" (escolha do usuário).
  * Não alterar layout, componentes ou lógica fora desta paleta.
@@ -8,27 +12,27 @@
 :root[data-theme="light"]{
   --font:'Nunito',ui-rounded,'Segoe UI',system-ui,-apple-system,sans-serif;
 
-  /* Fundos e superfícies */
-  --bg:#EEF2F9;
+  /* Fundos e superfícies (60% Principal) */
+  --bg:#F4F6FB;
   --surface:#FFFFFF;
-  --surface-2:#E8EEF8;
-  --ink:#0B1220;
-  --ink-2:#3D4A5C;
+  --surface-2:#EEF2F8;
+  --ink:#0F172A;
+  --ink-2:#475569;
 
   /* Bordas */
-  --line:#5C6B7E;
-  --line-soft:#D0D8E6;
+  --line:#64748B;
+  --line-soft:#DCE3F0;
 
-  /* Primária (azul Mutirão) */
+  /* Primária — 30% Secundária (azul Mutirão) */
   --primary:#1E3A8A;
-  --primary-press:#152A66;
+  --primary-press:#162D6E;
   --on-primary:#FFFFFF;
-  --primary-soft:#D9E3F7;
+  --primary-soft:#E6EEFA;
 
-  /* Destaque (amarelo) */
-  --accent:#FFD400;
-  --accent-press:#E6BE00;
-  --on-accent:#0B0B0F;
+  /* Destaque — 10% Impacto (amarelo refinado) */
+  --accent:#F5C400;
+  --accent-press:#E0B200;
+  --on-accent:#0F172A;
 
   /* Feedback */
   --ok:#166534;
